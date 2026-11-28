@@ -1,0 +1,170 @@
+{
+  "meta": {
+    "name": "Français",
+    "tag": "fr",
+    "dir": "ltr",
+    "hint": "Jouer en français"
+  },
+  "site": {
+    "title": "Jigu : des casse-têtes logiques quotidiens pour toute la planète",
+    "desc": "Huit casse-têtes logiques en trois tailles, nouveaux chaque jour et identiques pour tous les joueurs de la planète. Aucun mot à traduire, pas de compte, gratuit.",
+    "h1": "Une planète. Une série de casse-têtes par jour.",
+    "sub": "À minuit, 24 casse-têtes logiques arrivent. Toute la planète reçoit les mêmes, et aucun ne demande le moindre mot.",
+    "cta": "Jouer aux casse-têtes du jour",
+    "today": "Casse-têtes du jour",
+    "mapNote": "La ligne pointillée marque minuit. À l'est, les casse-têtes de demain sont déjà ouverts.",
+    "factsTitle": "Comment fonctionne Jigu",
+    "f1t": "La même grille partout",
+    "f1": "Chaque casse-tête est construit à partir de la date. À Séoul comme à São Paulo, la grille est identique.",
+    "f2t": "Rien à traduire",
+    "f2": "Des chiffres, des couleurs et des formes, rien d'autre. Les règles de chaque casse-tête tiennent en trois lignes.",
+    "f3t": "Vos données restent sur votre appareil",
+    "f3": "Pas de compte, et personne n'enregistre ce que vous résolvez. La progression et les séries sont conservées dans votre navigateur, et le code est open source."
+  },
+  "ui": {
+    "skip": "Aller au contenu",
+    "theme": "Basculer entre clair et sombre",
+    "language": "Langue",
+    "close": "Fermer",
+    "easy": "Facile",
+    "medium": "Moyen",
+    "hard": "Difficile",
+    "daily": "Du jour",
+    "practice": "Entraînement",
+    "newPuzzle": "Nouveau casse-tête",
+    "challenge": "Défier un ami",
+    "today": "Aujourd'hui",
+    "prevDay": "Jour précédent",
+    "nextDay": "Jour suivant",
+    "undo": "Annuler",
+    "hint": "Indice",
+    "restart": "Recommencer",
+    "notes": "Notes",
+    "erase": "Effacer",
+    "flag": "Drapeau",
+    "fill": "Remplir",
+    "mark": "Barrer",
+    "tryAgain": "Réessayer",
+    "noMoves": "Plus aucun coup possible.",
+    "building": "Création du casse-tête…",
+    "solved": "Résolu",
+    "share": "Partager le résultat",
+    "copied": "Copié",
+    "next": "Suivant",
+    "allDone": "Tous les casse-têtes du jour sont résolus",
+    "streak": "Jours d'affilée : {n}",
+    "best": "Record",
+    "nextIn": "Prochains casse-têtes dans",
+    "solvedOf": "{done} sur {total} résolus",
+    "howTo": "Comment jouer",
+    "tipLabel": "Astuce",
+    "more": "Autres casse-têtes",
+    "gameTitle": "{name} en ligne, gratuit : un nouveau casse-tête chaque jour",
+    "gameDesc": "Trois tailles par jour, identiques pour tous les joueurs de la planète. Gratuit, sans inscription.",
+    "sponsoredBy": "Avec le soutien de",
+    "sponsorCta": "Parrainez Jigu et touchez des amateurs de casse-têtes du monde entier",
+    "support": "Soutenir Jigu",
+    "ad": "Publicité",
+    "about": "À propos",
+    "privacy": "Confidentialité",
+    "sponsor": "Annonceurs",
+    "source": "Code source",
+    "translate": "Améliorer cette traduction",
+    "embedMore": "Jouez aux huit casse-têtes sur Jigu",
+    "license": "Open source sous licence MIT.",
+    "install": "Ajouter à l'écran d'accueil",
+    "installIos": "Touchez Partager, puis « Sur l'écran d'accueil ».",
+    "home": "Accueil"
+  },
+  "games": {
+    "sudoku": {
+      "name": "Sudoku",
+      "tag": "Les chiffres de 1 à 9, une fois par ligne, colonne et bloc.",
+      "rules": [
+        "Remplissez chaque ligne, chaque colonne et chaque bloc 3×3 avec les chiffres de 1 à 9.",
+        "Un chiffre ne peut apparaître qu'une fois par ligne, par colonne et par bloc.",
+        "Touchez une case, puis un chiffre. Activez Notes pour inscrire des candidats."
+      ],
+      "tip": "Prenez le chiffre le plus présent et cherchez, bloc par bloc, la seule place qui lui reste."
+    },
+    "stars": {
+      "name": "Étoiles",
+      "tag": "Une étoile par ligne, colonne et couleur. Elles ne se touchent jamais.",
+      "rules": [
+        "Placez une étoile dans chaque ligne, chaque colonne et chaque région de couleur.",
+        "Deux étoiles ne peuvent jamais se toucher, même en diagonale.",
+        "Un appui barre la case, deux appuis placent une étoile. Faites glisser pour barrer plusieurs cases."
+      ],
+      "tip": "Les petites régions se décident en premier. Une région contenue dans une seule ligne prend l'unique étoile de cette ligne."
+    },
+    "binary": {
+      "name": "Binaire",
+      "tag": "Deux couleurs, jamais trois de suite, moitié-moitié.",
+      "rules": [
+        "Remplissez la grille avec deux couleurs.",
+        "Pas plus de deux cases voisines de la même couleur dans une ligne ou une colonne.",
+        "Chaque ligne et chaque colonne contient autant de cases de chaque couleur."
+      ],
+      "tip": "Cherchez d'abord les paires. Deux cases identiques côte à côte imposent l'autre couleur à leurs deux extrémités."
+    },
+    "nonogram": {
+      "name": "Nonogramme",
+      "tag": "Révélez l'image cachée grâce aux nombres.",
+      "rules": [
+        "Les nombres à côté de chaque ligne et colonne donnent, dans l'ordre, la longueur de ses blocs remplis.",
+        "Deux blocs d'une même ligne sont séparés par au moins une case vide.",
+        "Remplissez les cases pour respecter tous les nombres. Barrez celles que vous savez vides."
+      ],
+      "tip": "Commencez par les grands nombres. Un bloc plus long que la moitié de la ligne couvre toujours les cases du milieu."
+    },
+    "mines": {
+      "name": "Démineur",
+      "tag": "Dégagez le terrain par la logique. Sans deviner.",
+      "rules": [
+        "Un nombre indique combien des huit cases qui l'entourent cachent une mine.",
+        "Ouvrez toutes les cases sûres. Marquez les mines d'un appui long ou d'un clic droit.",
+        "Commencez par la case encadrée. À partir d'elle, toute la grille se résout sans deviner."
+      ],
+      "tip": "Quand un nombre touche déjà autant de drapeaux qu'il l'indique, touchez-le pour ouvrir ses autres voisines."
+    },
+    "merge": {
+      "name": "Fusion",
+      "tag": "Glissez, fusionnez et atteignez la tuile visée.",
+      "rules": [
+        "Faites glisser ou utilisez les flèches pour déplacer toutes les tuiles.",
+        "Deux tuiles de même valeur fusionnent en leur somme.",
+        "Atteignez la tuile visée avant que la grille soit pleine. Aujourd'hui, les nouvelles tuiles apparaissent de la même façon pour tous les joueurs."
+      ],
+      "tip": "Gardez votre plus grande tuile dans un coin et évitez le coup qui l'en fait sortir."
+    },
+    "path": {
+      "name": "Chemin",
+      "tag": "Une seule ligne par toutes les cases, en suivant l'ordre des nombres.",
+      "rules": [
+        "Tracez une seule ligne qui part du 1 et passe par les nombres dans l'ordre.",
+        "La ligne doit traverser chaque case exactement une fois.",
+        "La ligne ne franchit pas les murs. Faites glisser pour tracer, touchez une case de la ligne pour y revenir."
+      ],
+      "tip": "Les coins et les impasses n'ont qu'un seul passage possible. Tracez-les d'abord."
+    },
+    "lights": {
+      "name": "Lumières",
+      "tag": "Chaque appui inverse une croix de lampes. Allumez-les toutes.",
+      "rules": [
+        "Appuyer sur une lampe l'inverse, ainsi que celles du dessus, du dessous, de gauche et de droite.",
+        "Allumez toutes les lampes.",
+        "Le par est le plus petit nombre d'appuis qui résout le casse-tête."
+      ],
+      "tip": "Appuyer deux fois sur la même lampe ne change rien, et l'ordre des appuis n'a aucune importance."
+    }
+  },
+  "about": {
+    "title": "À propos de Jigu",
+    "p": [
+      "Jigu (지구) signifie « Terre » en coréen. Le site propose huit casse-têtes logiques en trois tailles, soit 24 par jour, et chacun est identique pour tous les joueurs de la planète.",
+      "Les jeux de mots s'arrêtent aux frontières des langues. Pas la logique. Jigu n'utilise que des chiffres, des couleurs et des formes : une grand-mère à Jakarta et un étudiant à Berlin peuvent comparer leurs temps sur la même grille.",
+      "Les casse-têtes sont générés dans votre navigateur à partir de la date. Aucun serveur ne tient les scores et il n'y a pas de compte. Votre progression, vos temps et votre série restent sur votre appareil.",
+      "Jigu est open source sous licence MIT. Traductions, signalements de bugs et idées de nouveaux casse-têtes sont les bienvenus sur GitHub."
+    ]
+  }
+}

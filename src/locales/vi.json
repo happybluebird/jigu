@@ -1,0 +1,170 @@
+{
+  "meta": {
+    "name": "Tiếng Việt",
+    "tag": "vi",
+    "dir": "ltr",
+    "hint": "Chơi bằng tiếng Việt"
+  },
+  "site": {
+    "title": "Jigu: câu đố logic hằng ngày cho mọi người trên Trái Đất",
+    "desc": "Tám câu đố logic với ba kích cỡ, mới mỗi ngày và giống hệt nhau với mọi người chơi trên Trái Đất. Không có chữ cần dịch, không cần tài khoản, miễn phí.",
+    "h1": "Một hành tinh. Mỗi ngày một bộ câu đố.",
+    "sub": "Đúng nửa đêm, 24 câu đố logic xuất hiện. Mọi người trên Trái Đất nhận cùng một bộ, và không câu nào cần đến một chữ.",
+    "cta": "Chơi câu đố hôm nay",
+    "today": "Câu đố hôm nay",
+    "mapNote": "Đường chấm là nửa đêm. Ở phía đông của nó, câu đố ngày mai đã mở.",
+    "factsTitle": "Jigu hoạt động thế nào",
+    "f1t": "Cùng một bảng ở mọi nơi",
+    "f1": "Mỗi câu đố được tạo từ ngày trên lịch. Người chơi ở Seoul và người chơi ở São Paulo thấy cùng một bảng.",
+    "f2t": "Không có gì phải dịch",
+    "f2": "Chỉ có chữ số, màu sắc và hình dạng. Luật của mỗi câu đố gói gọn trong ba dòng.",
+    "f3t": "Dữ liệu ở lại trên thiết bị của bạn",
+    "f3": "Không có tài khoản, và không ai ghi lại bạn đã giải gì. Tiến độ và chuỗi ngày được lưu trong trình duyệt, còn mã nguồn thì mở."
+  },
+  "ui": {
+    "skip": "Chuyển đến nội dung",
+    "theme": "Đổi giao diện sáng và tối",
+    "language": "Ngôn ngữ",
+    "close": "Đóng",
+    "easy": "Dễ",
+    "medium": "Vừa",
+    "hard": "Khó",
+    "daily": "Hằng ngày",
+    "practice": "Luyện tập",
+    "newPuzzle": "Câu đố mới",
+    "challenge": "Thách đấu bạn bè",
+    "today": "Hôm nay",
+    "prevDay": "Ngày trước",
+    "nextDay": "Ngày sau",
+    "undo": "Hoàn tác",
+    "hint": "Gợi ý",
+    "restart": "Làm lại từ đầu",
+    "notes": "Ghi chú",
+    "erase": "Xóa",
+    "flag": "Cắm cờ",
+    "fill": "Tô",
+    "mark": "Đánh dấu X",
+    "tryAgain": "Thử lại",
+    "noMoves": "Không còn nước đi.",
+    "building": "Đang tạo câu đố…",
+    "solved": "Đã giải",
+    "share": "Chia sẻ kết quả",
+    "copied": "Đã sao chép",
+    "next": "Tiếp theo",
+    "allDone": "Bạn đã giải hết câu đố hôm nay",
+    "streak": "Số ngày liên tiếp: {n}",
+    "best": "Tốt nhất",
+    "nextIn": "Câu đố tiếp theo sau",
+    "solvedOf": "Đã giải {done} trên {total}",
+    "howTo": "Cách chơi",
+    "tipLabel": "Mẹo",
+    "more": "Câu đố khác",
+    "gameTitle": "{name} trực tuyến miễn phí: mỗi ngày một câu đố mới",
+    "gameDesc": "Mỗi ngày ba kích cỡ, giống nhau với mọi người chơi trên Trái Đất. Miễn phí, không cần đăng ký.",
+    "sponsoredBy": "Được tài trợ bởi",
+    "sponsorCta": "Tài trợ Jigu và tiếp cận người yêu câu đố trên toàn thế giới",
+    "support": "Ủng hộ Jigu",
+    "ad": "Quảng cáo",
+    "about": "Giới thiệu",
+    "privacy": "Quyền riêng tư",
+    "sponsor": "Đặt quảng cáo",
+    "source": "Mã nguồn",
+    "translate": "Cải thiện bản dịch này",
+    "embedMore": "Chơi cả tám câu đố tại Jigu",
+    "license": "Mã nguồn mở theo giấy phép MIT.",
+    "install": "Thêm vào màn hình chính",
+    "installIos": "Chạm nút Chia sẻ, rồi chọn “Thêm vào Màn hình chính”.",
+    "home": "Trang chủ"
+  },
+  "games": {
+    "sudoku": {
+      "name": "Sudoku",
+      "tag": "Các số từ 1 đến 9, mỗi số một lần trong mỗi hàng, cột và ô lớn.",
+      "rules": [
+        "Điền các số từ 1 đến 9 vào mỗi hàng, mỗi cột và mỗi ô lớn 3×3.",
+        "Mỗi số chỉ được xuất hiện một lần trong mỗi hàng, cột và ô lớn.",
+        "Chạm vào một ô rồi chạm vào một số. Bật Ghi chú để ghi các số có thể điền."
+      ],
+      "tip": "Chọn số xuất hiện nhiều nhất rồi tìm trong từng ô lớn vị trí duy nhất còn lại cho nó."
+    },
+    "stars": {
+      "name": "Ngôi sao",
+      "tag": "Mỗi hàng, cột và vùng màu một ngôi sao. Các ngôi sao không chạm nhau.",
+      "rules": [
+        "Đặt một ngôi sao vào mỗi hàng, mỗi cột và mỗi vùng màu.",
+        "Hai ngôi sao không được chạm nhau, kể cả theo đường chéo.",
+        "Chạm một lần để đánh dấu X, chạm hai lần để đặt sao. Kéo để đánh dấu X nhiều ô."
+      ],
+      "tip": "Vùng nhỏ được quyết định trước. Vùng nằm gọn trong một hàng sẽ dùng ngôi sao duy nhất của hàng đó."
+    },
+    "binary": {
+      "name": "Nhị phân",
+      "tag": "Hai màu, không bao giờ ba ô liền nhau, mỗi màu một nửa.",
+      "rules": [
+        "Tô kín bảng bằng hai màu.",
+        "Trong một hàng hoặc cột, không được có quá hai ô cùng màu đứng liền nhau.",
+        "Mỗi hàng và mỗi cột có số ô của hai màu bằng nhau."
+      ],
+      "tip": "Tìm các cặp trước. Hai ô cùng màu đứng cạnh nhau buộc hai đầu phải là màu còn lại."
+    },
+    "nonogram": {
+      "name": "Nonogram",
+      "tag": "Tô bức hình ẩn dựa theo các con số.",
+      "rules": [
+        "Các số bên cạnh mỗi hàng và cột cho biết, theo thứ tự, độ dài các dãy ô được tô.",
+        "Các dãy trong cùng một đường cách nhau ít nhất một ô trống.",
+        "Tô các ô sao cho khớp với mọi con số. Đánh dấu X vào ô bạn biết chắc là trống."
+      ],
+      "tip": "Bắt đầu từ số lớn nhất. Dãy dài hơn nửa đường luôn phủ lên các ô ở giữa."
+    },
+    "mines": {
+      "name": "Dò mìn",
+      "tag": "Dọn bãi mìn chỉ bằng suy luận. Không cần đoán.",
+      "rules": [
+        "Con số cho biết trong tám ô xung quanh có bao nhiêu quả mìn.",
+        "Mở mọi ô an toàn. Cắm cờ lên mìn bằng cách nhấn giữ hoặc bấm chuột phải.",
+        "Bắt đầu từ ô có viền. Từ đó có thể giải cả bảng mà không phải đoán."
+      ],
+      "tip": "Khi một con số đã chạm đủ số cờ, hãy chạm vào con số đó để mở các ô còn lại quanh nó."
+    },
+    "merge": {
+      "name": "Ghép số",
+      "tag": "Trượt, ghép và đạt ô mục tiêu.",
+      "rules": [
+        "Vuốt hoặc dùng phím mũi tên để trượt tất cả các ô.",
+        "Hai ô cùng số ghép lại thành tổng của chúng.",
+        "Đạt ô mục tiêu trước khi bảng đầy. Hôm nay ô mới xuất hiện theo cùng một cách với mọi người chơi."
+      ],
+      "tip": "Giữ ô lớn nhất ở một góc và tránh nước đi kéo nó ra khỏi góc."
+    },
+    "path": {
+      "name": "Đường đi",
+      "tag": "Một đường đi qua mọi ô và ghé các số theo thứ tự.",
+      "rules": [
+        "Vẽ một đường bắt đầu từ số 1 và đi qua các số theo thứ tự.",
+        "Đường phải đi qua mỗi ô đúng một lần.",
+        "Đường không thể băng qua tường. Kéo để vẽ, chạm vào một ô trên đường để lùi về đó."
+      ],
+      "tip": "Góc và ngõ cụt chỉ có một cách đi qua. Hãy vẽ những chỗ đó trước."
+    },
+    "lights": {
+      "name": "Đèn",
+      "tag": "Mỗi lần nhấn đảo một cụm đèn hình chữ thập. Hãy bật hết.",
+      "rules": [
+        "Nhấn một bóng đèn sẽ đảo trạng thái của nó và các bóng ở trên, dưới, trái, phải.",
+        "Bật sáng tất cả các bóng đèn.",
+        "Par là số lần nhấn ít nhất để giải câu đố."
+      ],
+      "tip": "Nhấn cùng một bóng đèn hai lần thì không thay đổi gì, và thứ tự nhấn không quan trọng."
+    }
+  },
+  "about": {
+    "title": "Giới thiệu Jigu",
+    "p": [
+      "Jigu (지구) trong tiếng Hàn nghĩa là Trái Đất. Trang này có tám câu đố logic với ba kích cỡ, tức 24 câu đố mỗi ngày, và mỗi câu đều giống nhau với mọi người chơi trên hành tinh.",
+      "Trò chơi chữ dừng lại ở ranh giới ngôn ngữ. Logic thì không. Jigu chỉ dùng chữ số, màu sắc và hình dạng, nên một người bà ở Jakarta và một sinh viên ở Berlin có thể so thời gian trên cùng một bảng.",
+      "Câu đố được tạo ngay trong trình duyệt của bạn dựa trên ngày trên lịch. Không có máy chủ nào giữ điểm và không có tài khoản. Tiến độ, thời gian và chuỗi ngày của bạn được lưu trên chính thiết bị của bạn.",
+      "Jigu là mã nguồn mở theo giấy phép MIT. Bản dịch, báo lỗi và ý tưởng câu đố mới đều được hoan nghênh trên GitHub."
+    ]
+  }
+}

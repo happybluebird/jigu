@@ -1,0 +1,150 @@
+// Home page: the live dot map of Earth, today's number, the countdown to
+// the next set of puzzles, and what the player has solved today.
+
+import { $, $$, cfg, t, localUrl } from './core/dom.js';
+import { ymd, addDays, dayLabel, untilMidnight } from './core/util.js';
+import * as P from './core/progress.js';
+import { dotText } from './core/dots.js';
+import { LAND } from './data/land.js';
+
+const c = cfg();
+const today = ymd();
+
+// ---- today's number and the countdown to local midnight ----
+$('#dayNo').innerHTML = dotText(dayLabel(today, c.epoch), { ghost: true });
+const cd = $('#countdown');
+const tickCountdown = () => {
+  cd.innerHTML = dotText(untilMidnight(), { ghost: true });
+  if (ymd() !== today) location.reload();
+};
+tickCountdown();
+setInterval(tickCountdown, 1000);
+
+// ---- what is solved today ----
+const status = P.statusFor(today, c.games, c.levels);
+const total = c.games.length * c.levels.length;
+let done = 0;
+let firstOpen = null;
+for (const a of $$('.gcard[data-game]')) {
+  const g = a.dataset.game;
+  const pips = $$('.pips i', a);
+  status[g].forEach((v, i) => {
+    if (pips[i]) pips[i].className = v === 2 ? 'done' : v === 1 ? 'wip' : '';
+    if (v === 2) done++;
+  });
+  const open = status[g].findIndex((v) => v !== 2);
+  if (open >= 0) {
+    a.href = localUrl(g + '/') + '#' + c.levels[open];
+    if (!firstOpen) firstOpen = a.href;
+  }
+}
+$('#progressText').textContent = t('solvedOf', { done, total });
+const segs = $$('#dial i');
+let k = 0;
+for (const g of c.games) {
+  for (const v of status[g]) {
+    if (segs[k]) segs[k].className = v === 2 ? 'done' : v === 1 ? 'wip' : '';
+    k++;
+  }
+}
+const cta = $('#cta');
+if (cta && firstOpen) cta.href = firstOpen;
+
+// ---- the dot map: daylight, the sun, and the midnight line ----
+const D2R = Math.PI / 180;
+// Where the sun is overhead right now (low-precision almanac formula, good to a fraction of a degree).
+function sunPos(ms) {
+  const n = ms / 864e5 - 10957.5; // days since 2000-01-01 12:00 UTC
+  const L = (280.46 + 0.9856474 * n) % 360;
+  const g = ((357.528 + 0.9856003 * n) % 360) * D2R;
+  const lam = (L + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) * D2R;
+  const eps = (23.439 - 4e-7 * n) * D2R;
+  const dec = Math.asin(Math.sin(eps) * Math.sin(lam));
+  const ra = Math.atan2(Math.cos(eps) * Math.sin(lam), Math.cos(lam)) / D2R;
+  let lon = (ra - (280.46061837 + 360.98564736629 * n)) % 360;
+  if (lon > 180) lon -= 360;
+  if (lon < -180) lon += 360;
+  return { lat: dec / D2R, lon };
+}
+
+const cv = $('#map canvas');
+const lineEl = $('#mapLine');
+const bits = LAND.hex.map((row) => [...row].map((x) => parseInt(x, 16).toString(2).padStart(4, '0')).join(''));
+const DAY = '#ffc247';
+const DUSK = '#b9813a';
+const NIGHT = '#3a5486';
+
+function draw(reveal = 1) {
+  const W = cv.clientWidth;
+  if (!W) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const cell = W / LAND.cols;
+  const H = cell * LAND.rows;
+  if (cv.width !== Math.round(W * dpr)) {
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+  }
+  const x = cv.getContext('2d');
+  x.setTransform(dpr, 0, 0, dpr, 0, 0);
+  x.clearRect(0, 0, W, H);
+  const now = Date.now();
+  const sun = sunPos(now);
+  const sl = Math.sin(sun.lat * D2R);
+  const cl = Math.cos(sun.lat * D2R);
+  const upTo = LAND.cols * reveal;
+  for (let r = 0; r < LAND.rows; r++) {
+    const lat = (LAND.lat0 - (r + 0.5) * LAND.step) * D2R;
+    const sp = Math.sin(lat);
+    const cp = Math.cos(lat);
+    for (let col = 0; col < LAND.cols; col++) {
+      const lon = -180 + (col + 0.5) * LAND.step;
+      const alt = sp * sl + cp * cl * Math.cos((lon - sun.lon) * D2R);
+      const lit = col < upTo;
+      const land = bits[r][col] === '1';
+      x.fillStyle = land ? (!lit || alt < -0.06 ? NIGHT : alt < 0.08 ? DUSK : DAY) : lit && alt > 0 ? 'rgba(255,255,255,.2)' : 'rgba(255,255,255,.08)';
+      x.beginPath();
+      x.arc((col + 0.5) * cell, (r + 0.5) * cell, cell * (land ? 0.37 : 0.11), 0, 6.2832);
+      x.fill();
+    }
+  }
+  // The sun, drawn where it is overhead.
+  const sx = ((sun.lon + 180) / 360) * W;
+  const sy = ((LAND.lat0 - sun.lat) / LAND.step) * cell;
+  x.fillStyle = 'rgba(255,194,71,.22)';
+  x.beginPath();
+  x.arc(sx, sy, cell * 2.1, 0, 6.2832);
+  x.fill();
+  x.fillStyle = '#fff3d1';
+  x.beginPath();
+  x.arc(sx, sy, cell * 0.9, 0, 6.2832);
+  x.fill();
+  // The midnight line (mean solar time). East of it the calendar has already turned.
+  let lm = -15 * ((now % 864e5) / 36e5);
+  if (lm < -180) lm += 360;
+  const pct = ((lm + 180) / 360) * 100;
+  lineEl.style.left = pct + '%';
+  const newer = new Date(now + 12 * 36e5).toISOString().slice(0, 10);
+  const older = addDays(newer, -1);
+  const [oldEl, newEl] = lineEl.children;
+  oldEl.innerHTML = dotText(dayLabel(older, c.epoch));
+  newEl.innerHTML = dotText(dayLabel(newer, c.epoch));
+  oldEl.hidden = pct < 16;
+  newEl.hidden = pct > 84;
+  lineEl.hidden = false;
+}
+
+// One reveal on load: daylight sweeps across the map once. Then it just stays current.
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (calm) draw(1);
+else {
+  const t0 = performance.now();
+  const step = (now) => {
+    const p = Math.min(1, (now - t0) / 900);
+    draw(p);
+    if (p < 1) requestAnimationFrame(step);
+  };
+  draw(0);
+  requestAnimationFrame(step);
+}
+setInterval(() => draw(1), 60000);
+if (window.ResizeObserver) new ResizeObserver(() => draw(1)).observe(cv);

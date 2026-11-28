@@ -1,0 +1,170 @@
+{
+  "meta": {
+    "name": "Bahasa Indonesia",
+    "tag": "id",
+    "dir": "ltr",
+    "hint": "Main dalam Bahasa Indonesia"
+  },
+  "site": {
+    "title": "Jigu: teka-teki logika harian untuk seluruh penduduk Bumi",
+    "desc": "Delapan teka-teki logika dalam tiga ukuran, baru setiap hari dan sama persis untuk semua pemain di Bumi. Tanpa kata yang perlu diterjemahkan, tanpa akun, gratis.",
+    "h1": "Satu planet. Satu set teka-teki sehari.",
+    "sub": "Tepat tengah malam, 24 teka-teki logika tiba. Semua orang di Bumi mendapat teka-teki yang sama, dan tidak satu pun membutuhkan kata.",
+    "cta": "Mainkan teka-teki hari ini",
+    "today": "Teka-teki hari ini",
+    "mapNote": "Garis putus-putus adalah tengah malam. Di sebelah timurnya, teka-teki besok sudah terbuka.",
+    "factsTitle": "Cara kerja Jigu",
+    "f1t": "Papan yang sama di mana pun",
+    "f1": "Setiap teka-teki dibuat dari tanggal kalender. Pemain di Seoul dan pemain di São Paulo melihat papan yang sama persis.",
+    "f2t": "Tidak ada yang perlu diterjemahkan",
+    "f2": "Hanya angka, warna, dan bentuk. Aturan setiap teka-teki cukup tiga baris.",
+    "f3t": "Datamu tetap di perangkatmu",
+    "f3": "Tidak ada akun, dan tidak ada yang mencatat apa yang kamu selesaikan. Progres dan rentetan hari disimpan di browser, dan kodenya sumber terbuka."
+  },
+  "ui": {
+    "skip": "Lewati ke konten",
+    "theme": "Ganti tema terang dan gelap",
+    "language": "Bahasa",
+    "close": "Tutup",
+    "easy": "Mudah",
+    "medium": "Sedang",
+    "hard": "Sulit",
+    "daily": "Harian",
+    "practice": "Latihan",
+    "newPuzzle": "Teka-teki baru",
+    "challenge": "Tantang teman",
+    "today": "Hari ini",
+    "prevDay": "Hari sebelumnya",
+    "nextDay": "Hari berikutnya",
+    "undo": "Urungkan",
+    "hint": "Petunjuk",
+    "restart": "Mulai ulang",
+    "notes": "Catatan",
+    "erase": "Hapus",
+    "flag": "Bendera",
+    "fill": "Isi",
+    "mark": "Tandai silang",
+    "tryAgain": "Coba lagi",
+    "noMoves": "Tidak ada langkah tersisa.",
+    "building": "Membuat teka-teki…",
+    "solved": "Selesai",
+    "share": "Bagikan hasil",
+    "copied": "Disalin",
+    "next": "Berikutnya",
+    "allDone": "Semua teka-teki hari ini sudah selesai",
+    "streak": "Hari berturut-turut: {n}",
+    "best": "Terbaik",
+    "nextIn": "Teka-teki berikutnya dalam",
+    "solvedOf": "{done} dari {total} selesai",
+    "howTo": "Cara bermain",
+    "tipLabel": "Tips",
+    "more": "Teka-teki lain",
+    "gameTitle": "{name} online gratis: teka-teki baru setiap hari",
+    "gameDesc": "Tiga ukuran setiap hari, sama untuk semua pemain di Bumi. Gratis, tanpa daftar.",
+    "sponsoredBy": "Didukung oleh",
+    "sponsorCta": "Sponsori Jigu dan jangkau penggemar teka-teki di seluruh dunia",
+    "support": "Dukung Jigu",
+    "ad": "Iklan",
+    "about": "Tentang",
+    "privacy": "Privasi",
+    "sponsor": "Pasang iklan",
+    "source": "Kode sumber",
+    "translate": "Perbaiki terjemahan ini",
+    "embedMore": "Mainkan kedelapan teka-teki di Jigu",
+    "license": "Sumber terbuka dengan lisensi MIT.",
+    "install": "Tambahkan ke layar utama",
+    "installIos": "Ketuk Bagikan, lalu “Tambah ke Layar Utama”.",
+    "home": "Beranda"
+  },
+  "games": {
+    "sudoku": {
+      "name": "Sudoku",
+      "tag": "Angka 1 sampai 9, sekali di setiap baris, kolom, dan kotak.",
+      "rules": [
+        "Isi setiap baris, kolom, dan kotak 3×3 dengan angka 1 sampai 9.",
+        "Satu angka hanya boleh muncul sekali di setiap baris, kolom, dan kotak.",
+        "Ketuk sebuah sel, lalu ketuk angka. Aktifkan Catatan untuk menulis kandidat."
+      ],
+      "tip": "Pilih angka yang paling sering muncul, lalu cari satu-satunya tempat yang tersisa untuknya di tiap kotak."
+    },
+    "stars": {
+      "name": "Bintang",
+      "tag": "Satu bintang per baris, kolom, dan warna. Bintang tidak boleh bersentuhan.",
+      "rules": [
+        "Letakkan satu bintang di setiap baris, setiap kolom, dan setiap wilayah warna.",
+        "Dua bintang tidak boleh bersentuhan, termasuk secara diagonal.",
+        "Ketuk sekali untuk memberi tanda silang, dua kali untuk meletakkan bintang. Seret untuk menyilang beberapa sel."
+      ],
+      "tip": "Wilayah kecil terpecahkan lebih dulu. Wilayah yang muat dalam satu baris memakai satu-satunya bintang di baris itu."
+    },
+    "binary": {
+      "name": "Biner",
+      "tag": "Dua warna, tidak pernah tiga berjajar, setengah-setengah.",
+      "rules": [
+        "Isi papan dengan dua warna.",
+        "Tidak boleh ada lebih dari dua sel sewarna yang berdampingan dalam satu baris atau kolom.",
+        "Setiap baris dan setiap kolom berisi kedua warna dalam jumlah yang sama."
+      ],
+      "tip": "Cari pasangan lebih dulu. Dua sel sewarna yang berdampingan memaksa warna lain di kedua ujungnya."
+    },
+    "nonogram": {
+      "name": "Nonogram",
+      "tag": "Warnai gambar tersembunyi berdasarkan angka.",
+      "rules": [
+        "Angka di samping setiap baris dan kolom menunjukkan panjang kelompok sel terisi secara berurutan.",
+        "Kelompok dalam satu garis dipisahkan oleh setidaknya satu sel kosong.",
+        "Isi sel agar cocok dengan semua angka. Beri tanda silang pada sel yang pasti kosong."
+      ],
+      "tip": "Mulai dari angka terbesar. Kelompok yang lebih panjang dari setengah garis selalu menutupi sel-sel tengah."
+    },
+    "mines": {
+      "name": "Ranjau",
+      "tag": "Bersihkan papan dengan logika. Tidak perlu menebak.",
+      "rules": [
+        "Angka menunjukkan berapa dari delapan sel di sekitarnya yang menyimpan ranjau.",
+        "Buka semua sel yang aman. Tandai ranjau dengan tekan lama atau klik kanan.",
+        "Mulai dari sel yang berbingkai. Dari sana seluruh papan bisa diselesaikan tanpa menebak."
+      ],
+      "tip": "Jika sebuah angka sudah menyentuh bendera sebanyak nilainya, ketuk angka itu untuk membuka tetangga lainnya."
+    },
+    "merge": {
+      "name": "Gabung",
+      "tag": "Geser, gabungkan, dan capai ubin target.",
+      "rules": [
+        "Geser layar atau gunakan tombol panah untuk memindahkan semua ubin.",
+        "Dua ubin dengan angka yang sama bergabung menjadi jumlahnya.",
+        "Capai ubin target sebelum papan penuh. Hari ini ubin baru muncul dengan cara yang sama untuk semua pemain."
+      ],
+      "tip": "Simpan ubin terbesar di satu sudut dan hindari langkah yang menariknya keluar."
+    },
+    "path": {
+      "name": "Jalur",
+      "tag": "Satu garis melewati semua sel dan mengunjungi angka secara berurutan.",
+      "rules": [
+        "Gambar satu garis yang mulai dari 1 dan mengunjungi angka secara berurutan.",
+        "Garis harus melewati setiap sel tepat satu kali.",
+        "Garis tidak bisa menembus dinding. Seret untuk menggambar, ketuk sel pada garis untuk mundur ke sana."
+      ],
+      "tip": "Sudut dan jalan buntu hanya punya satu cara untuk dilewati. Gambar bagian itu dulu."
+    },
+    "lights": {
+      "name": "Lampu",
+      "tag": "Setiap tekanan membalik lampu berbentuk tanda tambah. Nyalakan semuanya.",
+      "rules": [
+        "Menekan sebuah lampu membalik lampu itu dan lampu di atas, bawah, kiri, dan kanannya.",
+        "Nyalakan semua lampu.",
+        "Par adalah jumlah tekanan paling sedikit untuk menyelesaikan teka-teki."
+      ],
+      "tip": "Menekan lampu yang sama dua kali tidak mengubah apa pun, dan urutan tekanan tidak berpengaruh."
+    }
+  },
+  "about": {
+    "title": "Tentang Jigu",
+    "p": [
+      "Jigu (지구) adalah kata bahasa Korea untuk Bumi. Situs ini menyajikan delapan teka-teki logika dalam tiga ukuran, 24 teka-teki sehari, dan setiap teka-teki sama untuk semua pemain di planet ini.",
+      "Permainan kata berhenti di batas bahasa. Logika tidak. Jigu hanya memakai angka, warna, dan bentuk, sehingga seorang nenek di Jakarta dan seorang mahasiswa di Berlin bisa membandingkan waktu di papan yang sama.",
+      "Teka-teki dibuat di browsermu berdasarkan tanggal kalender. Tidak ada server yang mencatat skor dan tidak ada akun. Progres, waktu, dan rentetan harimu disimpan di perangkatmu sendiri.",
+      "Jigu bersumber terbuka dengan lisensi MIT. Terjemahan, laporan bug, dan ide teka-teki baru diterima di GitHub."
+    ]
+  }
+}

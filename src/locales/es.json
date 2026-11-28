@@ -1,0 +1,170 @@
+{
+  "meta": {
+    "name": "Español",
+    "tag": "es",
+    "dir": "ltr",
+    "hint": "Jugar en español"
+  },
+  "site": {
+    "title": "Jigu: rompecabezas lógicos diarios para todo el planeta",
+    "desc": "Ocho rompecabezas lógicos en tres tamaños, nuevos cada día e idénticos para todos los jugadores del planeta. Sin palabras que traducir, sin cuenta, gratis.",
+    "h1": "Un planeta. Un juego de rompecabezas al día.",
+    "sub": "Cada medianoche llegan 24 rompecabezas lógicos. Todo el planeta recibe los mismos y ninguno necesita una sola palabra.",
+    "cta": "Jugar los de hoy",
+    "today": "Rompecabezas de hoy",
+    "mapNote": "La línea de puntos es la medianoche. Al este de ella ya están abiertos los rompecabezas de mañana.",
+    "factsTitle": "Cómo funciona Jigu",
+    "f1t": "La misma cuadrícula en todas partes",
+    "f1": "Cada rompecabezas se genera a partir de la fecha. Quien juega en Seúl y quien juega en São Paulo ven la misma cuadrícula.",
+    "f2t": "Nada que traducir",
+    "f2": "Solo cifras, colores y formas. Las reglas de cada rompecabezas caben en tres líneas.",
+    "f3t": "Lo tuyo se queda en tu dispositivo",
+    "f3": "No hay cuenta y nadie registra lo que resuelves. El progreso y las rachas se guardan en tu navegador, y el código es abierto."
+  },
+  "ui": {
+    "skip": "Saltar al contenido",
+    "theme": "Cambiar entre claro y oscuro",
+    "language": "Idioma",
+    "close": "Cerrar",
+    "easy": "Fácil",
+    "medium": "Medio",
+    "hard": "Difícil",
+    "daily": "Diario",
+    "practice": "Práctica",
+    "newPuzzle": "Nuevo rompecabezas",
+    "challenge": "Retar a un amigo",
+    "today": "Hoy",
+    "prevDay": "Día anterior",
+    "nextDay": "Día siguiente",
+    "undo": "Deshacer",
+    "hint": "Pista",
+    "restart": "Empezar de nuevo",
+    "notes": "Notas",
+    "erase": "Borrar",
+    "flag": "Bandera",
+    "fill": "Rellenar",
+    "mark": "Tachar",
+    "tryAgain": "Intentar de nuevo",
+    "noMoves": "No quedan movimientos.",
+    "building": "Generando el rompecabezas…",
+    "solved": "Resuelto",
+    "share": "Compartir resultado",
+    "copied": "Copiado",
+    "next": "Siguiente",
+    "allDone": "Has resuelto todos los rompecabezas de hoy",
+    "streak": "Racha de días: {n}",
+    "best": "Mejor",
+    "nextIn": "Próximos rompecabezas en",
+    "solvedOf": "{done} de {total} resueltos",
+    "howTo": "Cómo se juega",
+    "tipLabel": "Consejo",
+    "more": "Más rompecabezas",
+    "gameTitle": "{name} online gratis: un rompecabezas nuevo cada día",
+    "gameDesc": "Tres tamaños cada día, iguales para todos los jugadores del planeta. Gratis y sin registro.",
+    "sponsoredBy": "Con el apoyo de",
+    "sponsorCta": "Patrocina Jigu y llega a aficionados a los rompecabezas de todo el mundo",
+    "support": "Apoyar a Jigu",
+    "ad": "Publicidad",
+    "about": "Acerca de",
+    "privacy": "Privacidad",
+    "sponsor": "Anunciarse",
+    "source": "Código fuente",
+    "translate": "Mejorar esta traducción",
+    "embedMore": "Juega los ocho rompecabezas en Jigu",
+    "license": "Código abierto con licencia MIT.",
+    "install": "Añadir a la pantalla de inicio",
+    "installIos": "Toca Compartir y luego «Añadir a pantalla de inicio».",
+    "home": "Inicio"
+  },
+  "games": {
+    "sudoku": {
+      "name": "Sudoku",
+      "tag": "Cifras del 1 al 9, una vez por fila, columna y caja.",
+      "rules": [
+        "Rellena cada fila, columna y caja de 3×3 con las cifras del 1 al 9.",
+        "Una cifra solo puede aparecer una vez en cada fila, columna y caja.",
+        "Toca una casilla y luego una cifra. Activa Notas para apuntar candidatos."
+      ],
+      "tip": "Elige la cifra que más aparece y busca, caja por caja, el único hueco que le queda."
+    },
+    "stars": {
+      "name": "Estrellas",
+      "tag": "Una estrella por fila, columna y color. No pueden tocarse.",
+      "rules": [
+        "Coloca una estrella en cada fila, cada columna y cada región de color.",
+        "Dos estrellas nunca pueden tocarse, ni siquiera en diagonal.",
+        "Un toque tacha la casilla y dos colocan una estrella. Arrastra para tachar varias casillas."
+      ],
+      "tip": "Las regiones pequeñas se deciden primero. Una región que cabe en una sola fila se queda con la única estrella de esa fila."
+    },
+    "binary": {
+      "name": "Binario",
+      "tag": "Dos colores, nunca tres seguidos, mitad y mitad.",
+      "rules": [
+        "Rellena la cuadrícula con dos colores.",
+        "No puede haber más de dos casillas seguidas del mismo color en una fila o columna.",
+        "Cada fila y cada columna contiene la misma cantidad de cada color."
+      ],
+      "tip": "Busca primero las parejas. Dos iguales juntos obligan a poner el otro color en ambos extremos."
+    },
+    "nonogram": {
+      "name": "Nonograma",
+      "tag": "Pinta la imagen oculta a partir de los números.",
+      "rules": [
+        "Los números junto a cada fila y columna indican, en orden, la longitud de sus bloques pintados.",
+        "Los bloques de una misma línea están separados por al menos una casilla vacía.",
+        "Pinta las casillas para cumplir todos los números. Tacha las que sabes que están vacías."
+      ],
+      "tip": "Empieza por los números grandes. Un bloque más largo que media línea siempre cubre las casillas centrales."
+    },
+    "mines": {
+      "name": "Buscaminas",
+      "tag": "Despeja el campo con lógica. Sin adivinar.",
+      "rules": [
+        "Un número indica cuántas de las ocho casillas que lo rodean esconden una mina.",
+        "Abre todas las casillas seguras. Marca las minas con una pulsación larga o con clic derecho.",
+        "Empieza en la casilla con borde. Desde ahí todo el tablero se resuelve sin adivinar."
+      ],
+      "tip": "Cuando un número ya toca tantas banderas como indica, tócalo para abrir el resto de sus vecinas."
+    },
+    "merge": {
+      "name": "Fusión",
+      "tag": "Desliza, fusiona y alcanza la ficha objetivo.",
+      "rules": [
+        "Desliza o usa las flechas para mover todas las fichas.",
+        "Dos fichas con el mismo número se fusionan en su suma.",
+        "Alcanza la ficha objetivo antes de que el tablero se llene. Hoy las fichas nuevas aparecen igual para todos los jugadores."
+      ],
+      "tip": "Mantén la ficha más grande en una esquina y evita el movimiento que la saca de ahí."
+    },
+    "path": {
+      "name": "Camino",
+      "tag": "Una línea que pasa por todas las casillas y visita los números en orden.",
+      "rules": [
+        "Dibuja una sola línea que empiece en el 1 y visite los números en orden.",
+        "La línea debe pasar por cada casilla exactamente una vez.",
+        "La línea no puede cruzar un muro. Arrastra para dibujar y toca una casilla de la línea para retroceder."
+      ],
+      "tip": "Las esquinas y los callejones sin salida solo tienen un recorrido posible. Trázalos primero."
+    },
+    "lights": {
+      "name": "Luces",
+      "tag": "Cada pulsación cambia una cruz de lámparas. Enciéndelas todas.",
+      "rules": [
+        "Al pulsar una lámpara cambian ella y las que tiene arriba, abajo, a la izquierda y a la derecha.",
+        "Enciende todas las lámparas.",
+        "El par es el menor número de pulsaciones que resuelve el rompecabezas."
+      ],
+      "tip": "Pulsar dos veces la misma lámpara no cambia nada, y el orden de las pulsaciones no importa."
+    }
+  },
+  "about": {
+    "title": "Acerca de Jigu",
+    "p": [
+      "Jigu (지구) significa «Tierra» en coreano. El sitio ofrece ocho rompecabezas lógicos en tres tamaños, 24 al día, y cada uno es igual para todos los jugadores del planeta.",
+      "Los juegos de palabras se detienen en la frontera de cada idioma. La lógica no. Jigu usa cifras, colores y formas, así que una abuela en Yakarta y un estudiante en Berlín pueden comparar tiempos sobre la misma cuadrícula.",
+      "Los rompecabezas se generan en tu navegador a partir de la fecha. Ningún servidor lleva la cuenta y no existen cuentas de usuario. Tu progreso, tus tiempos y tu racha se guardan en tu propio dispositivo.",
+      "Jigu es de código abierto con licencia MIT. Las traducciones, los avisos de errores y las ideas para nuevos rompecabezas son bienvenidos en GitHub."
+    ]
+  }
+}

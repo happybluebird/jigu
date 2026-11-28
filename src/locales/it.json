@@ -1,0 +1,170 @@
+{
+  "meta": {
+    "name": "Italiano",
+    "tag": "it",
+    "dir": "ltr",
+    "hint": "Gioca in italiano"
+  },
+  "site": {
+    "title": "Jigu: rompicapi logici quotidiani per tutto il pianeta",
+    "desc": "Otto rompicapi logici in tre formati, nuovi ogni giorno e identici per tutti i giocatori del pianeta. Nessuna parola da tradurre, nessun account, gratis.",
+    "h1": "Un pianeta. Una serie di rompicapi al giorno.",
+    "sub": "A mezzanotte arrivano 24 rompicapi logici. Tutto il pianeta riceve gli stessi, e nessuno richiede una sola parola.",
+    "cta": "Gioca i rompicapi di oggi",
+    "today": "Rompicapi di oggi",
+    "mapNote": "La linea tratteggiata è la mezzanotte. A est, i rompicapi di domani sono già aperti.",
+    "factsTitle": "Come funziona Jigu",
+    "f1t": "La stessa griglia ovunque",
+    "f1": "Ogni rompicapo nasce dalla data. Chi gioca a Seul e chi gioca a San Paolo vede la stessa griglia.",
+    "f2t": "Niente da tradurre",
+    "f2": "Solo cifre, colori e forme. Le regole di ogni rompicapo stanno in tre righe.",
+    "f3t": "I tuoi dati restano sul tuo dispositivo",
+    "f3": "Nessun account, e nessuno registra che cosa risolvi. Progressi e serie restano nel tuo browser, e il codice è open source."
+  },
+  "ui": {
+    "skip": "Vai al contenuto",
+    "theme": "Passa da chiaro a scuro",
+    "language": "Lingua",
+    "close": "Chiudi",
+    "easy": "Facile",
+    "medium": "Medio",
+    "hard": "Difficile",
+    "daily": "Del giorno",
+    "practice": "Allenamento",
+    "newPuzzle": "Nuovo rompicapo",
+    "challenge": "Sfida un amico",
+    "today": "Oggi",
+    "prevDay": "Giorno precedente",
+    "nextDay": "Giorno successivo",
+    "undo": "Annulla",
+    "hint": "Suggerimento",
+    "restart": "Ricomincia",
+    "notes": "Note",
+    "erase": "Cancella",
+    "flag": "Bandierina",
+    "fill": "Riempi",
+    "mark": "Segna con X",
+    "tryAgain": "Riprova",
+    "noMoves": "Nessuna mossa disponibile.",
+    "building": "Creazione del rompicapo…",
+    "solved": "Risolto",
+    "share": "Condividi il risultato",
+    "copied": "Copiato",
+    "next": "Avanti",
+    "allDone": "Hai risolto tutti i rompicapi di oggi",
+    "streak": "Giorni di fila: {n}",
+    "best": "Record",
+    "nextIn": "Prossimi rompicapi tra",
+    "solvedOf": "{done} di {total} risolti",
+    "howTo": "Come si gioca",
+    "tipLabel": "Consiglio",
+    "more": "Altri rompicapi",
+    "gameTitle": "{name} online gratis: un nuovo rompicapo ogni giorno",
+    "gameDesc": "Tre formati al giorno, uguali per tutti i giocatori del pianeta. Gratis, senza registrazione.",
+    "sponsoredBy": "Con il sostegno di",
+    "sponsorCta": "Sponsorizza Jigu e raggiungi appassionati di rompicapi in tutto il mondo",
+    "support": "Sostieni Jigu",
+    "ad": "Pubblicità",
+    "about": "Informazioni",
+    "privacy": "Privacy",
+    "sponsor": "Pubblicità su Jigu",
+    "source": "Codice sorgente",
+    "translate": "Migliora questa traduzione",
+    "embedMore": "Gioca tutti gli otto rompicapi su Jigu",
+    "license": "Open source con licenza MIT.",
+    "install": "Aggiungi alla schermata Home",
+    "installIos": "Tocca Condividi, poi «Aggiungi alla schermata Home».",
+    "home": "Home"
+  },
+  "games": {
+    "sudoku": {
+      "name": "Sudoku",
+      "tag": "Cifre da 1 a 9, una volta per riga, colonna e riquadro.",
+      "rules": [
+        "Riempi ogni riga, colonna e riquadro 3×3 con le cifre da 1 a 9.",
+        "Una cifra può comparire una sola volta in ogni riga, colonna e riquadro.",
+        "Tocca una casella, poi una cifra. Attiva Note per segnare i candidati."
+      ],
+      "tip": "Scegli la cifra più presente e cerca, riquadro per riquadro, l'unico posto che le resta."
+    },
+    "stars": {
+      "name": "Stelle",
+      "tag": "Una stella per riga, colonna e colore. Non possono toccarsi.",
+      "rules": [
+        "Metti una stella in ogni riga, ogni colonna e ogni regione di colore.",
+        "Due stelle non possono mai toccarsi, nemmeno in diagonale.",
+        "Un tocco segna la casella con una X, due tocchi mettono una stella. Trascina per segnare più caselle."
+      ],
+      "tip": "Le regioni piccole si decidono per prime. Una regione che sta in una sola riga usa l'unica stella di quella riga."
+    },
+    "binary": {
+      "name": "Binario",
+      "tag": "Due colori, mai tre di fila, metà e metà.",
+      "rules": [
+        "Riempi la griglia con due colori.",
+        "In una riga o colonna non possono esserci più di due caselle vicine dello stesso colore.",
+        "Ogni riga e ogni colonna contiene lo stesso numero di caselle per colore."
+      ],
+      "tip": "Cerca prima le coppie. Due uguali affiancate impongono l'altro colore a entrambe le estremità."
+    },
+    "nonogram": {
+      "name": "Nonogramma",
+      "tag": "Colora l'immagine nascosta seguendo i numeri.",
+      "rules": [
+        "I numeri accanto a ogni riga e colonna indicano, in ordine, la lunghezza dei blocchi colorati.",
+        "I blocchi della stessa linea sono separati da almeno una casella vuota.",
+        "Colora le caselle rispettando tutti i numeri. Segna con una X quelle che sai essere vuote."
+      ],
+      "tip": "Comincia dai numeri più grandi. Un blocco più lungo di metà linea copre sempre le caselle centrali."
+    },
+    "mines": {
+      "name": "Campo minato",
+      "tag": "Libera il campo con la logica. Senza tirare a indovinare.",
+      "rules": [
+        "Un numero indica quante delle otto caselle intorno nascondono una mina.",
+        "Apri tutte le caselle sicure. Segna le mine con una pressione prolungata o con il tasto destro.",
+        "Parti dalla casella con il bordo. Da lì tutta la griglia si risolve senza tirare a indovinare."
+      ],
+      "tip": "Quando un numero tocca già tante bandierine quante ne indica, toccalo per aprire le altre caselle vicine."
+    },
+    "merge": {
+      "name": "Fusione",
+      "tag": "Scorri, unisci e raggiungi la tessera obiettivo.",
+      "rules": [
+        "Scorri o usa le frecce per spostare tutte le tessere.",
+        "Due tessere con lo stesso numero si uniscono nella loro somma.",
+        "Raggiungi la tessera obiettivo prima che la griglia si riempia. Oggi le nuove tessere compaiono allo stesso modo per tutti i giocatori."
+      ],
+      "tip": "Tieni la tessera più grande in un angolo ed evita la mossa che la fa uscire da lì."
+    },
+    "path": {
+      "name": "Percorso",
+      "tag": "Una linea per tutte le caselle, toccando i numeri in ordine.",
+      "rules": [
+        "Disegna una sola linea che parte dall'1 e tocca i numeri in ordine.",
+        "La linea deve passare per ogni casella esattamente una volta.",
+        "La linea non attraversa i muri. Trascina per disegnare, tocca una casella della linea per tornare indietro."
+      ],
+      "tip": "Angoli e vicoli ciechi hanno un solo passaggio possibile. Traccia prima quelli."
+    },
+    "lights": {
+      "name": "Luci",
+      "tag": "Ogni tocco inverte una croce di lampade. Accendile tutte.",
+      "rules": [
+        "Toccare una lampada inverte lei e quelle sopra, sotto, a sinistra e a destra.",
+        "Accendi tutte le lampade.",
+        "Il par è il numero minimo di tocchi che risolve il rompicapo."
+      ],
+      "tip": "Toccare due volte la stessa lampada non cambia nulla, e l'ordine dei tocchi non conta."
+    }
+  },
+  "about": {
+    "title": "Informazioni su Jigu",
+    "p": [
+      "Jigu (지구) in coreano significa «Terra». Il sito offre otto rompicapi logici in tre formati, 24 al giorno, e ognuno è uguale per tutti i giocatori del pianeta.",
+      "I giochi di parole si fermano ai confini delle lingue. La logica no. Jigu usa cifre, colori e forme, così una nonna a Giacarta e uno studente a Berlino possono confrontare i tempi sulla stessa griglia.",
+      "I rompicapi vengono generati nel tuo browser a partire dalla data. Nessun server tiene il punteggio e non esistono account. Progressi, tempi e serie restano sul tuo dispositivo.",
+      "Jigu è open source con licenza MIT. Traduzioni, segnalazioni di errori e idee per nuovi rompicapi sono benvenute su GitHub."
+    ]
+  }
+}

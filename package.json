@@ -1,0 +1,16 @@
+{
+  "name": "jigu",
+  "version": "1.0.0",
+  "description": "Jigu: daily logic puzzles for everyone on Earth. A zero-dependency static site.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/dev.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "meta": {
+    "name": "Türkçe",
+    "tag": "tr",
+    "dir": "ltr",
+    "hint": "Türkçe oyna"
+  },
+  "site": {
+    "title": "Jigu: tüm dünya için günlük mantık bulmacaları",
+    "desc": "Üç boyutta sekiz mantık bulmacası. Her gün yeni, dünyadaki her oyuncu için aynı. Çevrilecek kelime yok, hesap yok, ücretsiz.",
+    "h1": "Tek gezegen. Günde tek bulmaca seti.",
+    "sub": "Gece yarısı 24 mantık bulmacası gelir. Dünyadaki herkes aynılarını alır ve hiçbiri tek bir kelime gerektirmez.",
+    "cta": "Bugünün bulmacalarını oyna",
+    "today": "Bugünün bulmacaları",
+    "mapNote": "Noktalı çizgi gece yarısıdır. Doğusunda yarının bulmacaları çoktan açıldı.",
+    "factsTitle": "Jigu nasıl çalışır",
+    "f1t": "Her yerde aynı tablo",
+    "f1": "Her bulmaca takvim tarihinden üretilir. Seul'deki oyuncu da São Paulo'daki oyuncu da aynı tabloyu görür.",
+    "f2t": "Çevrilecek bir şey yok",
+    "f2": "Yalnızca rakamlar, renkler ve şekiller. Her bulmacanın kuralı üç satıra sığar.",
+    "f3t": "Verilerin cihazında kalır",
+    "f3": "Hesap yok ve ne çözdüğünü kimse kaydetmez. İlerleme ve seriler tarayıcında saklanır, kod açık kaynaktır."
+  },
+  "ui": {
+    "skip": "İçeriğe geç",
+    "theme": "Açık ve koyu tema arasında geç",
+    "language": "Dil",
+    "close": "Kapat",
+    "easy": "Kolay",
+    "medium": "Orta",
+    "hard": "Zor",
+    "daily": "Günlük",
+    "practice": "Alıştırma",
+    "newPuzzle": "Yeni bulmaca",
+    "challenge": "Arkadaşına meydan oku",
+    "today": "Bugün",
+    "prevDay": "Önceki gün",
+    "nextDay": "Sonraki gün",
+    "undo": "Geri al",
+    "hint": "İpucu",
+    "restart": "Baştan başla",
+    "notes": "Notlar",
+    "erase": "Sil",
+    "flag": "Bayrak",
+    "fill": "Doldur",
+    "mark": "Çarpı koy",
+    "tryAgain": "Tekrar dene",
+    "noMoves": "Hamle kalmadı.",
+    "building": "Bulmaca hazırlanıyor…",
+    "solved": "Çözüldü",
+    "share": "Sonucu paylaş",
+    "copied": "Kopyalandı",
+    "next": "Sıradaki",
+    "allDone": "Bugünün bütün bulmacaları çözüldü",
+    "streak": "Art arda gün: {n}",
+    "best": "En iyi",
+    "nextIn": "Yeni bulmacalara kalan süre",
+    "solvedOf": "{total} bulmacadan {done} tanesi çözüldü",
+    "howTo": "Nasıl oynanır",
+    "tipLabel": "İpucu",
+    "more": "Diğer bulmacalar",
+    "gameTitle": "{name} çevrimiçi, ücretsiz: her gün yeni bulmaca",
+    "gameDesc": "Her gün üç boyut, dünyadaki her oyuncu için aynı. Ücretsiz, kayıt yok.",
+    "sponsoredBy": "Destekleyen",
+    "sponsorCta": "Jigu'ya sponsor ol, dünyanın her yerindeki bulmaca severlere ulaş",
+    "support": "Jigu'yu destekle",
+    "ad": "Reklam",
+    "about": "Hakkında",
+    "privacy": "Gizlilik",
+    "sponsor": "Reklam ver",
+    "source": "Kaynak kodu",
+    "translate": "Çeviriyi iyileştir",
+    "embedMore": "Sekiz bulmacanın hepsini Jigu'da oyna",
+    "license": "MIT lisansıyla açık kaynak.",
+    "install": "Ana ekrana ekle",
+    "installIos": "Paylaş'a, ardından “Ana Ekrana Ekle”ye dokun.",
+    "home": "Ana sayfa"
+  },
+  "games": {
+    "sudoku": {
+      "name": "Sudoku",
+      "tag": "1'den 9'a rakamlar; her satır, sütun ve kutuda birer kez.",
+      "rules": [
+        "Her satırı, sütunu ve 3×3 kutuyu 1'den 9'a kadar rakamlarla doldur.",
+        "Bir rakam aynı satırda, sütunda ve kutuda yalnızca bir kez bulunabilir.",
+        "Önce bir hücreye, sonra bir rakama dokun. Adayları yazmak için Notlar'ı aç."
+      ],
+      "tip": "Tabloda en çok geçen rakamı seç ve her kutuda ona kalan tek yeri ara."
+    },
+    "stars": {
+      "name": "Yıldızlar",
+      "tag": "Her satır, sütun ve renkte bir yıldız. Yıldızlar birbirine değmez.",
+      "rules": [
+        "Her satıra, her sütuna ve her renk bölgesine bir yıldız yerleştir.",
+        "İki yıldız çaprazdan bile birbirine değemez.",
+        "Bir dokunuş çarpı koyar, ikinci dokunuş yıldız yerleştirir. Birden çok hücreye çarpı koymak için sürükle."
+      ],
+      "tip": "Önce küçük bölgeler belli olur. Tek bir satıra sığan bölge, o satırın tek yıldızını alır."
+    },
+    "binary": {
+      "name": "İkili",
+      "tag": "İki renk, yan yana üç tane olmaz, her çizgide yarı yarıya.",
+      "rules": [
+        "Tabloyu iki renkle doldur.",
+        "Bir satırda veya sütunda aynı renkten ikiden fazla hücre yan yana gelemez.",
+        "Her satırda ve her sütunda iki renkten eşit sayıda bulunur."
+      ],
+      "tip": "Önce çiftleri ara. Yan yana iki aynı renk, iki ucuna diğer rengi zorunlu kılar."
+    },
+    "nonogram": {
+      "name": "Nonogram",
+      "tag": "Sayılara bakarak gizli resmi boya.",
+      "rules": [
+        "Her satır ve sütunun yanındaki sayılar, boyalı grupların uzunluklarını sırasıyla verir.",
+        "Aynı çizgideki gruplar arasında en az bir boş hücre bulunur.",
+        "Hücreleri bütün sayılara uyacak şekilde boya. Boş olduğundan emin olduklarına çarpı koy."
+      ],
+      "tip": "En büyük sayılardan başla. Çizginin yarısından uzun bir grup her zaman ortadaki hücreleri kapsar."
+    },
+    "mines": {
+      "name": "Mayın Tarlası",
+      "tag": "Alanı yalnızca mantıkla temizle. Tahmin gerekmez.",
+      "rules": [
+        "Bir sayı, çevresindeki sekiz hücreden kaçında mayın olduğunu gösterir.",
+        "Güvenli hücrelerin hepsini aç. Mayınları uzun basarak veya sağ tıklayarak bayrakla işaretle.",
+        "Çerçeveli hücreden başla. Oradan itibaren bütün tablo tahmin yapmadan çözülür."
+      ],
+      "tip": "Bir sayı gösterdiği kadar bayrağa değiyorsa, kalan komşularını açmak için sayıya dokun."
+    },
+    "merge": {
+      "name": "Birleştir",
+      "tag": "Kaydır, birleştir ve hedef karoya ulaş.",
+      "rules": [
+        "Bütün karoları kaydırmak için parmağını sürükle veya ok tuşlarını kullan.",
+        "Aynı sayıyı taşıyan iki karo birleşir ve toplamları olur.",
+        "Tablo dolmadan hedef karoya ulaş. Bugün yeni karolar bütün oyunculara aynı şekilde gelir."
+      ],
+      "tip": "En büyük karoyu bir köşede tut ve onu köşeden çıkaran hamleden kaçın."
+    },
+    "path": {
+      "name": "Yol",
+      "tag": "Bütün hücrelerden geçen, sayılara sırayla uğrayan tek çizgi.",
+      "rules": [
+        "1'den başlayan ve sayılara sırayla uğrayan tek bir çizgi çiz.",
+        "Çizgi her hücreden tam olarak bir kez geçmelidir.",
+        "Çizgi duvarı aşamaz. Çizmek için sürükle, geri dönmek için çizgideki bir hücreye dokun."
+      ],
+      "tip": "Köşelerden ve çıkmazlardan tek bir şekilde geçilir. Önce onları çiz."
+    },
+    "lights": {
+      "name": "Işıklar",
+      "tag": "Her basış artı şeklinde lambaları değiştirir. Hepsini yak.",
+      "rules": [
+        "Bir lambaya basınca o lamba ile üstündeki, altındaki, solundaki ve sağındaki lambalar değişir.",
+        "Bütün lambaları yak.",
+        "Par, bulmacayı çözen en az basış sayısıdır."
+      ],
+      "tip": "Aynı lambaya iki kez basmak hiçbir şeyi değiştirmez. Basış sırası da önemli değildir."
+    }
+  },
+  "about": {
+    "title": "Jigu hakkında",
+    "p": [
+      "Jigu (지구), Korece “Dünya” demektir. Sitede üç boyutta sekiz mantık bulmacası, yani günde 24 bulmaca vardır ve her biri gezegendeki bütün oyuncular için aynıdır.",
+      "Kelime oyunları dil sınırında durur. Mantık durmaz. Jigu yalnızca rakam, renk ve şekil kullanır. Böylece Cakarta'daki bir nine ile Berlin'deki bir öğrenci aynı tabloda sürelerini karşılaştırabilir.",
+      "Bulmacalar tarayıcında takvim tarihinden üretilir. Skor tutan bir sunucu da hesap da yoktur. İlerlemen, sürelerin ve serin kendi cihazında saklanır.",
+      "Jigu, MIT lisansıyla açık kaynaktır. Çeviriler, hata bildirimleri ve yeni bulmaca fikirleri GitHub'da memnuniyetle karşılanır."
+    ]
+  }
+}

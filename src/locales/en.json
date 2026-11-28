@@ -1,0 +1,285 @@
+{
+  "meta": {
+    "name": "English",
+    "tag": "en",
+    "dir": "ltr",
+    "hint": "Play in English"
+  },
+  "site": {
+    "title": "Jigu: daily logic puzzles for everyone on Earth",
+    "desc": "Eight logic puzzles in three sizes, new every day and identical for every player on Earth. No words to translate, no account, free.",
+    "h1": "One planet. One set of puzzles a day.",
+    "sub": "24 logic puzzles arrive at your midnight. Everyone on Earth gets the same ones, and none of them needs a single word.",
+    "cta": "Play today's puzzles",
+    "today": "Today's puzzles",
+    "mapNote": "The dotted line is midnight. East of it, tomorrow's puzzles are already open.",
+    "factsTitle": "How Jigu works",
+    "f1t": "The same grid everywhere",
+    "f1": "Each puzzle is built from the calendar date. A player in Seoul and a player in São Paulo see the identical grid.",
+    "f2t": "Nothing to translate",
+    "f2": "Digits, colours and shapes only. The rules of each puzzle fit in three lines.",
+    "f3t": "Yours stays on your device",
+    "f3": "No account, and nobody records what you solve. Progress and streaks are saved in your browser, and the code is open source."
+  },
+  "ui": {
+    "skip": "Skip to content",
+    "theme": "Switch between light and dark",
+    "language": "Language",
+    "close": "Close",
+    "easy": "Easy",
+    "medium": "Medium",
+    "hard": "Hard",
+    "daily": "Daily",
+    "practice": "Practice",
+    "newPuzzle": "New puzzle",
+    "challenge": "Challenge a friend",
+    "today": "Today",
+    "prevDay": "Previous day",
+    "nextDay": "Next day",
+    "undo": "Undo",
+    "hint": "Hint",
+    "restart": "Start over",
+    "notes": "Notes",
+    "erase": "Erase",
+    "flag": "Flag",
+    "fill": "Fill",
+    "mark": "Cross out",
+    "tryAgain": "Try again",
+    "noMoves": "No moves left.",
+    "building": "Building the puzzle…",
+    "solved": "Solved",
+    "share": "Share result",
+    "copied": "Copied",
+    "next": "Next",
+    "allDone": "All of today's puzzles are solved",
+    "streak": "{n}-day streak",
+    "best": "Best",
+    "nextIn": "Next puzzles in",
+    "solvedOf": "{done} of {total} solved",
+    "howTo": "How to play",
+    "tipLabel": "Tip",
+    "more": "More puzzles",
+    "guideTitle": "Techniques for {name}",
+    "gameTitle": "{name} online, free: a new puzzle every day",
+    "gameDesc": "Three sizes every day, the same for every player on Earth. Free, no sign-up.",
+    "sponsoredBy": "Supported by",
+    "sponsorCta": "Sponsor Jigu and reach puzzle solvers worldwide",
+    "support": "Support Jigu",
+    "ad": "Advertisement",
+    "about": "About",
+    "privacy": "Privacy",
+    "sponsor": "Advertise",
+    "source": "Source code",
+    "translate": "Improve this translation",
+    "embedMore": "Play all eight puzzles at Jigu",
+    "notFound": "This page does not exist.",
+    "goHome": "Go to today's puzzles",
+    "license": "Open source under the MIT licence.",
+    "install": "Add to home screen",
+    "installIos": "Tap the Share button, then “Add to Home Screen”.",
+    "home": "Home"
+  },
+  "games": {
+    "sudoku": {
+      "name": "Sudoku",
+      "tag": "Digits 1 to 9, once in every row, column and box.",
+      "rules": [
+        "Fill every row, column and 3×3 box with the digits 1 to 9.",
+        "A digit may appear only once in each row, column and box.",
+        "Tap a cell, then a digit. Turn on Notes to pencil in candidates."
+      ],
+      "tip": "Pick the digit that already appears most often and find the one place left for it in each box.",
+      "guide": [
+        [
+          "Scan for single places",
+          "Take one digit and check each 3×3 box. Rows and columns that already hold the digit rule out cells until one place is left. Easy and Medium puzzles on Jigu can be finished with this technique and the next one."
+        ],
+        [
+          "Look for single candidates",
+          "A cell that sees eight different digits in its row, column and box can only hold the ninth. Notes make these cells easy to spot."
+        ],
+        [
+          "Use pairs and pointing",
+          "Hard puzzles add two ideas. If a digit can only sit in one row of a box, remove it from the rest of that row. If two cells in a unit hold the same two candidates, no other cell in the unit can use them."
+        ]
+      ]
+    },
+    "stars": {
+      "name": "Stars",
+      "tag": "One star per row, column and colour. No two may touch.",
+      "rules": [
+        "Place one star in every row, every column and every colour region.",
+        "Two stars may never touch, not even diagonally.",
+        "Tap once to cross out a cell, twice to place a star. Drag to cross out several cells."
+      ],
+      "tip": "Small regions decide first. A region that fits inside one row uses up that row's only star.",
+      "guide": [
+        [
+          "Start with the smallest regions",
+          "A region of one cell is a star. A region that lies in a single row or column claims the star of that line, so every other cell in the line can be crossed out."
+        ],
+        [
+          "Count regions against lines",
+          "If two regions fit entirely inside two columns, those regions use both stars of those columns. Cross out every cell of the two columns that belongs to another region."
+        ],
+        [
+          "Cross out the neighbours",
+          "Each star removes its row, its column and the eight cells around it. Mark them straight away. The crosses often leave one free cell in a nearby region."
+        ]
+      ]
+    },
+    "binary": {
+      "name": "Binary",
+      "tag": "Two colours, never three in a line, half and half.",
+      "rules": [
+        "Fill the grid with two colours.",
+        "No more than two of the same colour may sit next to each other in a row or column.",
+        "Every row and every column holds the same number of each colour."
+      ],
+      "tip": "Look for pairs first. Two of a kind side by side force the other colour on both ends.",
+      "guide": [
+        [
+          "Close the pairs",
+          "Two matching discs side by side must be followed and preceded by the other colour. The same goes for a gap between two matching discs: it takes the other colour."
+        ],
+        [
+          "Count each line",
+          "Every line holds half of each colour. As soon as a row has all of its yellow discs, the remaining cells are rings."
+        ],
+        [
+          "Place the last one carefully",
+          "When one disc of a colour is left to place, try each empty cell in your head. A position that would leave three of the other colour in a row is impossible."
+        ]
+      ]
+    },
+    "nonogram": {
+      "name": "Nonogram",
+      "tag": "Paint the hidden picture from the numbers.",
+      "rules": [
+        "The numbers beside each row and column give the lengths of its filled runs, in order.",
+        "Runs in the same line are separated by at least one empty cell.",
+        "Fill cells to match every number. Cross out cells you know are empty."
+      ],
+      "tip": "Begin with the largest numbers. A run longer than half the line always covers the middle cells.",
+      "guide": [
+        [
+          "Overlap the big runs",
+          "Slide a run all the way to one end, then to the other. Cells covered both times are filled. In a line of 10, a run of 7 fills the middle four cells."
+        ],
+        [
+          "Finish lines early",
+          "When the filled runs in a line match its numbers, cross out every other cell. Those crosses unlock the lines that pass through them."
+        ],
+        [
+          "Work from the edges",
+          "A filled cell on the border fixes the whole first run of that line. Extend it to full length and put a cross behind it."
+        ]
+      ]
+    },
+    "mines": {
+      "name": "Mines",
+      "tag": "Clear the field by logic. No guessing needed.",
+      "rules": [
+        "A number tells how many of the eight cells around it hide a mine.",
+        "Open every safe cell. Flag the mines with a long press or a right click.",
+        "Start at the ringed cell. From there the whole board can be solved without guessing."
+      ],
+      "tip": "When a number already touches that many flags, tap the number to open the rest of its neighbours.",
+      "guide": [
+        [
+          "Read the simple cases",
+          "If a number equals the count of closed cells around it, all of them are mines. If a number already has its flags, every other neighbour is safe."
+        ],
+        [
+          "Compare two numbers",
+          "When all the closed neighbours of one number are also neighbours of a second number, the extra cells of the second number hold the difference in mines. The 1-2 pattern along a wall is the classic case."
+        ],
+        [
+          "Count what is left",
+          "The counter shows mines still unflagged. Near the end it settles the last cells: zero left means every closed cell is safe."
+        ]
+      ]
+    },
+    "merge": {
+      "name": "Merge",
+      "tag": "Slide, merge and reach the goal tile.",
+      "rules": [
+        "Swipe or use the arrow keys to slide all tiles.",
+        "Two tiles with the same number merge into their sum.",
+        "Reach the goal tile before the board fills up. New tiles appear in the same way for every player today."
+      ],
+      "tip": "Keep your largest tile in one corner and avoid the move that pulls it out.",
+      "guide": [
+        [
+          "Choose a corner",
+          "Park the largest tile in a corner and use only the two directions that keep it there. The third direction is for emergencies and the fourth almost never."
+        ],
+        [
+          "Build a chain",
+          "Keep the row beside your corner tile in descending order. Merges then run along the row like a zip."
+        ],
+        [
+          "Fill the row first",
+          "A full bottom row cannot shift sideways, so the corner tile stays put while you work above it."
+        ]
+      ]
+    },
+    "path": {
+      "name": "Path",
+      "tag": "One line through every cell, visiting the numbers in order.",
+      "rules": [
+        "Draw one line that starts at 1 and visits the numbers in order.",
+        "The line must pass through every cell exactly once.",
+        "The line cannot cross a wall. Drag to draw, tap a cell on the line to go back."
+      ],
+      "tip": "Corners and dead ends have only one way through. Trace those first.",
+      "guide": [
+        [
+          "Find the forced turns",
+          "A corner cell has two open sides, so the line must use both. Walls create more of these cells. Sketch them in your head before you draw."
+        ],
+        [
+          "Do not split the board",
+          "Every move must leave the unvisited cells in one connected piece. If your line cuts off a pocket that does not hold the last number, back up."
+        ],
+        [
+          "Mind the last number",
+          "The line ends on the highest number, so every other cell has to be used before you reach it."
+        ]
+      ]
+    },
+    "lights": {
+      "name": "Lights",
+      "tag": "Each press flips a cross of lamps. Light them all.",
+      "rules": [
+        "Pressing a lamp flips it and the lamps directly above, below, left and right.",
+        "Light every lamp.",
+        "Par is the fewest presses that solve the puzzle."
+      ],
+      "tip": "Pressing the same lamp twice changes nothing, and the order of presses never matters.",
+      "guide": [
+        [
+          "Chase the lights down",
+          "Fix the top row by pressing the lamp below each dark one. Repeat row by row. Only the bottom row is left to sort out."
+        ],
+        [
+          "Think in sets, not sequences",
+          "A solution is a set of lamps, each pressed once. If you pressed a lamp twice, you wasted two moves."
+        ],
+        [
+          "Aim for par",
+          "Par is the true minimum for the day, worked out by solving the puzzle exactly. Matching it means you found the shortest solution."
+        ]
+      ]
+    }
+  },
+  "about": {
+    "title": "About Jigu",
+    "p": [
+      "Jigu (지구) is the Korean word for Earth. The site offers eight logic puzzles in three sizes, 24 puzzles a day, and each one is the same for every player on the planet.",
+      "Word games stop at language borders. Logic does not. Jigu uses digits, colours and shapes, so a grandmother in Jakarta and a student in Berlin can compare times on the very same grid.",
+      "The puzzles are generated in your browser from the calendar date. No server keeps score and there is no account. Your progress, times and streak are stored on your own device.",
+      "Jigu is open source under the MIT licence. Translations, bug reports and new puzzle ideas are welcome on GitHub."
+    ]
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "meta": {
+    "name": "Português",
+    "tag": "pt-BR",
+    "dir": "ltr",
+    "hint": "Jogar em português"
+  },
+  "site": {
+    "title": "Jigu: quebra-cabeças lógicos diários para o planeta inteiro",
+    "desc": "Oito quebra-cabeças lógicos em três tamanhos, novos todos os dias e idênticos para todos os jogadores do planeta. Sem palavras para traduzir, sem cadastro, grátis.",
+    "h1": "Um planeta. Um conjunto de quebra-cabeças por dia.",
+    "sub": "À meia-noite chegam 24 quebra-cabeças lógicos. O planeta inteiro recebe os mesmos, e nenhum deles precisa de uma única palavra.",
+    "cta": "Jogar os de hoje",
+    "today": "Quebra-cabeças de hoje",
+    "mapNote": "A linha pontilhada é a meia-noite. A leste dela, os quebra-cabeças de amanhã já estão abertos.",
+    "factsTitle": "Como o Jigu funciona",
+    "f1t": "A mesma grade em todo lugar",
+    "f1": "Cada quebra-cabeça é gerado a partir da data. Quem joga em Seul e quem joga em São Paulo veem a mesma grade.",
+    "f2t": "Nada para traduzir",
+    "f2": "Só algarismos, cores e formas. As regras de cada quebra-cabeça cabem em três linhas.",
+    "f3t": "O que é seu fica no seu aparelho",
+    "f3": "Não há conta e ninguém registra o que você resolve. O progresso e as sequências ficam salvos no seu navegador, e o código é aberto."
+  },
+  "ui": {
+    "skip": "Pular para o conteúdo",
+    "theme": "Alternar entre claro e escuro",
+    "language": "Idioma",
+    "close": "Fechar",
+    "easy": "Fácil",
+    "medium": "Médio",
+    "hard": "Difícil",
+    "daily": "Diário",
+    "practice": "Treino",
+    "newPuzzle": "Novo quebra-cabeça",
+    "challenge": "Desafiar um amigo",
+    "today": "Hoje",
+    "prevDay": "Dia anterior",
+    "nextDay": "Próximo dia",
+    "undo": "Desfazer",
+    "hint": "Dica",
+    "restart": "Recomeçar",
+    "notes": "Notas",
+    "erase": "Apagar",
+    "flag": "Bandeira",
+    "fill": "Preencher",
+    "mark": "Marcar com X",
+    "tryAgain": "Tentar de novo",
+    "noMoves": "Não há mais movimentos.",
+    "building": "Gerando o quebra-cabeça…",
+    "solved": "Resolvido",
+    "share": "Compartilhar resultado",
+    "copied": "Copiado",
+    "next": "Próximo",
+    "allDone": "Você resolveu todos os quebra-cabeças de hoje",
+    "streak": "Dias seguidos: {n}",
+    "best": "Melhor",
+    "nextIn": "Próximos quebra-cabeças em",
+    "solvedOf": "{done} de {total} resolvidos",
+    "howTo": "Como jogar",
+    "tipLabel": "Dica",
+    "more": "Mais quebra-cabeças",
+    "gameTitle": "{name} online grátis: um quebra-cabeça novo todo dia",
+    "gameDesc": "Três tamanhos por dia, iguais para todos os jogadores do planeta. Grátis, sem cadastro.",
+    "sponsoredBy": "Com o apoio de",
+    "sponsorCta": "Patrocine o Jigu e alcance fãs de quebra-cabeças no mundo todo",
+    "support": "Apoiar o Jigu",
+    "ad": "Publicidade",
+    "about": "Sobre",
+    "privacy": "Privacidade",
+    "sponsor": "Anuncie",
+    "source": "Código-fonte",
+    "translate": "Melhorar esta tradução",
+    "embedMore": "Jogue os oito quebra-cabeças no Jigu",
+    "license": "Código aberto sob a licença MIT.",
+    "install": "Adicionar à tela inicial",
+    "installIos": "Toque em Compartilhar e depois em “Adicionar à Tela de Início”.",
+    "home": "Início"
+  },
+  "games": {
+    "sudoku": {
+      "name": "Sudoku",
+      "tag": "Algarismos de 1 a 9, uma vez por linha, coluna e bloco.",
+      "rules": [
+        "Preencha cada linha, coluna e bloco 3×3 com os algarismos de 1 a 9.",
+        "Um algarismo só pode aparecer uma vez em cada linha, coluna e bloco.",
+        "Toque em uma casa e depois em um algarismo. Ative Notas para anotar candidatos."
+      ],
+      "tip": "Escolha o algarismo que mais aparece e procure, bloco por bloco, o único lugar que sobrou para ele."
+    },
+    "stars": {
+      "name": "Estrelas",
+      "tag": "Uma estrela por linha, coluna e cor. Elas não podem se tocar.",
+      "rules": [
+        "Coloque uma estrela em cada linha, cada coluna e cada região de cor.",
+        "Duas estrelas nunca podem se tocar, nem na diagonal.",
+        "Um toque marca a casa com X, dois colocam uma estrela. Arraste para marcar várias casas."
+      ],
+      "tip": "As regiões pequenas se resolvem primeiro. Uma região que cabe em uma única linha fica com a única estrela dessa linha."
+    },
+    "binary": {
+      "name": "Binário",
+      "tag": "Duas cores, nunca três seguidas, metade de cada.",
+      "rules": [
+        "Preencha a grade com duas cores.",
+        "Não pode haver mais de duas casas seguidas da mesma cor em uma linha ou coluna.",
+        "Cada linha e cada coluna tem a mesma quantidade de cada cor."
+      ],
+      "tip": "Procure primeiro os pares. Duas iguais lado a lado obrigam a outra cor nas duas pontas."
+    },
+    "nonogram": {
+      "name": "Nonograma",
+      "tag": "Pinte a imagem escondida a partir dos números.",
+      "rules": [
+        "Os números ao lado de cada linha e coluna indicam, em ordem, o tamanho dos seus blocos pintados.",
+        "Blocos da mesma linha ficam separados por pelo menos uma casa vazia.",
+        "Pinte as casas para cumprir todos os números. Marque com X as que você sabe que estão vazias."
+      ],
+      "tip": "Comece pelos números grandes. Um bloco maior que metade da linha sempre cobre as casas do meio."
+    },
+    "mines": {
+      "name": "Campo Minado",
+      "tag": "Limpe o campo só com lógica. Sem chutar.",
+      "rules": [
+        "Um número mostra quantas das oito casas ao redor escondem uma mina.",
+        "Abra todas as casas seguras. Marque as minas com um toque longo ou com o botão direito.",
+        "Comece pela casa com borda. A partir dela, o tabuleiro inteiro se resolve sem chute."
+      ],
+      "tip": "Quando um número já encosta em tantas bandeiras quanto indica, toque nele para abrir o resto das vizinhas."
+    },
+    "merge": {
+      "name": "Fusão",
+      "tag": "Deslize, junte e chegue à peça-alvo.",
+      "rules": [
+        "Deslize ou use as setas para mover todas as peças.",
+        "Duas peças com o mesmo número se juntam na soma delas.",
+        "Chegue à peça-alvo antes que o tabuleiro encha. Hoje as peças novas aparecem do mesmo jeito para todos os jogadores."
+      ],
+      "tip": "Mantenha a maior peça em um canto e evite o movimento que a tira de lá."
+    },
+    "path": {
+      "name": "Caminho",
+      "tag": "Uma linha por todas as casas, visitando os números em ordem.",
+      "rules": [
+        "Desenhe uma única linha que começa no 1 e visita os números em ordem.",
+        "A linha deve passar por todas as casas exatamente uma vez.",
+        "A linha não atravessa paredes. Arraste para desenhar e toque em uma casa da linha para voltar até ela."
+      ],
+      "tip": "Cantos e becos sem saída só têm um trajeto possível. Trace esses primeiro."
+    },
+    "lights": {
+      "name": "Luzes",
+      "tag": "Cada toque inverte uma cruz de lâmpadas. Acenda todas.",
+      "rules": [
+        "Tocar em uma lâmpada inverte ela e as lâmpadas acima, abaixo, à esquerda e à direita.",
+        "Acenda todas as lâmpadas.",
+        "O par é o menor número de toques que resolve o quebra-cabeça."
+      ],
+      "tip": "Tocar duas vezes na mesma lâmpada não muda nada, e a ordem dos toques não importa."
+    }
+  },
+  "about": {
+    "title": "Sobre o Jigu",
+    "p": [
+      "Jigu (지구) significa “Terra” em coreano. O site oferece oito quebra-cabeças lógicos em três tamanhos, 24 por dia, e cada um é igual para todos os jogadores do planeta.",
+      "Jogos de palavras param na fronteira de cada idioma. A lógica não. O Jigu usa algarismos, cores e formas, então uma avó em Jacarta e um estudante em Berlim podem comparar tempos na mesma grade.",
+      "Os quebra-cabeças são gerados no seu navegador a partir da data. Nenhum servidor guarda placar e não existe conta. Seu progresso, seus tempos e sua sequência ficam no seu próprio aparelho.",
+      "O Jigu é de código aberto sob a licença MIT. Traduções, relatos de erros e ideias de novos quebra-cabeças são bem-vindos no GitHub."
+    ]
+  }
+}

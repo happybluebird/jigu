@@ -1,0 +1,170 @@
+{
+  "meta": {
+    "name": "Deutsch",
+    "tag": "de",
+    "dir": "ltr",
+    "hint": "Auf Deutsch spielen"
+  },
+  "site": {
+    "title": "Jigu: tägliche Logikrätsel für die ganze Erde",
+    "desc": "Acht Logikrätsel in drei Größen, jeden Tag neu und für alle Spieler auf der Erde gleich. Keine Wörter zu übersetzen, kein Konto, kostenlos.",
+    "h1": "Ein Planet. Ein Satz Rätsel pro Tag.",
+    "sub": "Um Mitternacht kommen 24 Logikrätsel. Die ganze Erde bekommt dieselben, und keines braucht auch nur ein einziges Wort.",
+    "cta": "Heutige Rätsel spielen",
+    "today": "Rätsel von heute",
+    "mapNote": "Die gepunktete Linie ist Mitternacht. Östlich davon sind die Rätsel von morgen schon offen.",
+    "factsTitle": "So funktioniert Jigu",
+    "f1t": "Überall dasselbe Gitter",
+    "f1": "Jedes Rätsel entsteht aus dem Kalenderdatum. Wer in Seoul spielt und wer in São Paulo spielt, sieht dasselbe Gitter.",
+    "f2t": "Nichts zu übersetzen",
+    "f2": "Nur Ziffern, Farben und Formen. Die Regeln jedes Rätsels passen in drei Zeilen.",
+    "f3t": "Deins bleibt auf deinem Gerät",
+    "f3": "Kein Konto, und niemand zeichnet auf, was du löst. Fortschritt und Serien liegen in deinem Browser, und der Code ist Open Source."
+  },
+  "ui": {
+    "skip": "Zum Inhalt springen",
+    "theme": "Zwischen Hell und Dunkel wechseln",
+    "language": "Sprache",
+    "close": "Schließen",
+    "easy": "Leicht",
+    "medium": "Mittel",
+    "hard": "Schwer",
+    "daily": "Täglich",
+    "practice": "Üben",
+    "newPuzzle": "Neues Rätsel",
+    "challenge": "Freund herausfordern",
+    "today": "Heute",
+    "prevDay": "Vorheriger Tag",
+    "nextDay": "Nächster Tag",
+    "undo": "Rückgängig",
+    "hint": "Tipp",
+    "restart": "Neu beginnen",
+    "notes": "Notizen",
+    "erase": "Löschen",
+    "flag": "Flagge",
+    "fill": "Füllen",
+    "mark": "Ankreuzen",
+    "tryAgain": "Noch einmal",
+    "noMoves": "Kein Zug mehr möglich.",
+    "building": "Rätsel wird erstellt …",
+    "solved": "Gelöst",
+    "share": "Ergebnis teilen",
+    "copied": "Kopiert",
+    "next": "Weiter",
+    "allDone": "Alle Rätsel von heute sind gelöst",
+    "streak": "Tage in Folge: {n}",
+    "best": "Bestzeit",
+    "nextIn": "Nächste Rätsel in",
+    "solvedOf": "{done} von {total} gelöst",
+    "howTo": "So wird gespielt",
+    "tipLabel": "Tipp",
+    "more": "Weitere Rätsel",
+    "gameTitle": "{name} online, kostenlos: jeden Tag ein neues Rätsel",
+    "gameDesc": "Jeden Tag drei Größen, für alle Spieler auf der Erde gleich. Kostenlos, ohne Anmeldung.",
+    "sponsoredBy": "Unterstützt von",
+    "sponsorCta": "Jigu sponsern und Rätselfans weltweit erreichen",
+    "support": "Jigu unterstützen",
+    "ad": "Anzeige",
+    "about": "Über Jigu",
+    "privacy": "Datenschutz",
+    "sponsor": "Werben",
+    "source": "Quellcode",
+    "translate": "Übersetzung verbessern",
+    "embedMore": "Alle acht Rätsel bei Jigu spielen",
+    "license": "Open Source unter der MIT-Lizenz.",
+    "install": "Zum Startbildschirm hinzufügen",
+    "installIos": "Tippe auf Teilen und dann auf „Zum Home-Bildschirm“.",
+    "home": "Start"
+  },
+  "games": {
+    "sudoku": {
+      "name": "Sudoku",
+      "tag": "Ziffern 1 bis 9, je einmal pro Zeile, Spalte und Block.",
+      "rules": [
+        "Fülle jede Zeile, jede Spalte und jeden 3×3-Block mit den Ziffern 1 bis 9.",
+        "Jede Ziffer darf in jeder Zeile, Spalte und jedem Block nur einmal vorkommen.",
+        "Tippe auf ein Feld und dann auf eine Ziffer. Mit Notizen trägst du Kandidaten ein."
+      ],
+      "tip": "Nimm die Ziffer, die schon am häufigsten vorkommt, und suche in jedem Block den einzigen freien Platz für sie."
+    },
+    "stars": {
+      "name": "Sterne",
+      "tag": "Ein Stern pro Zeile, Spalte und Farbe. Keine zwei berühren sich.",
+      "rules": [
+        "Setze einen Stern in jede Zeile, jede Spalte und jedes Farbgebiet.",
+        "Zwei Sterne dürfen sich nie berühren, auch nicht diagonal.",
+        "Einmal tippen kreuzt ein Feld an, zweimal setzt einen Stern. Ziehe, um mehrere Felder anzukreuzen."
+      ],
+      "tip": "Kleine Gebiete entscheiden sich zuerst. Ein Gebiet, das in eine einzige Zeile passt, verbraucht den einzigen Stern dieser Zeile."
+    },
+    "binary": {
+      "name": "Binär",
+      "tag": "Zwei Farben, nie drei nebeneinander, halb und halb.",
+      "rules": [
+        "Fülle das Gitter mit zwei Farben.",
+        "In einer Zeile oder Spalte dürfen höchstens zwei gleiche Farben nebeneinanderliegen.",
+        "Jede Zeile und jede Spalte enthält gleich viele Felder jeder Farbe."
+      ],
+      "tip": "Suche zuerst nach Paaren. Zwei gleiche nebeneinander erzwingen an beiden Enden die andere Farbe."
+    },
+    "nonogram": {
+      "name": "Nonogramm",
+      "tag": "Male das versteckte Bild nach den Zahlen.",
+      "rules": [
+        "Die Zahlen neben jeder Zeile und Spalte geben der Reihe nach die Längen der gefüllten Blöcke an.",
+        "Blöcke in derselben Linie sind durch mindestens ein leeres Feld getrennt.",
+        "Fülle Felder passend zu allen Zahlen. Kreuze Felder an, die sicher leer sind."
+      ],
+      "tip": "Beginne mit den größten Zahlen. Ein Block, der länger ist als die halbe Linie, bedeckt immer die mittleren Felder."
+    },
+    "mines": {
+      "name": "Minen",
+      "tag": "Räume das Feld mit Logik. Raten ist nicht nötig.",
+      "rules": [
+        "Eine Zahl zeigt, in wie vielen der acht Nachbarfelder eine Mine liegt.",
+        "Öffne alle sicheren Felder. Markiere Minen mit langem Druck oder Rechtsklick.",
+        "Beginne beim umrandeten Feld. Von dort lässt sich das ganze Brett ohne Raten lösen."
+      ],
+      "tip": "Wenn eine Zahl schon so viele Flaggen berührt, wie sie anzeigt, tippe auf die Zahl, um die übrigen Nachbarn zu öffnen."
+    },
+    "merge": {
+      "name": "Merge",
+      "tag": "Schieben, verschmelzen und die Zielkachel erreichen.",
+      "rules": [
+        "Wische oder nutze die Pfeiltasten, um alle Kacheln zu verschieben.",
+        "Zwei Kacheln mit derselben Zahl verschmelzen zu ihrer Summe.",
+        "Erreiche die Zielkachel, bevor das Brett voll ist. Neue Kacheln erscheinen heute für alle Spieler auf dieselbe Weise."
+      ],
+      "tip": "Halte deine größte Kachel in einer Ecke und vermeide den Zug, der sie dort herauszieht."
+    },
+    "path": {
+      "name": "Pfad",
+      "tag": "Eine Linie durch jedes Feld, die Zahlen der Reihe nach.",
+      "rules": [
+        "Zeichne eine einzige Linie, die bei 1 beginnt und die Zahlen der Reihe nach besucht.",
+        "Die Linie muss durch jedes Feld genau einmal führen.",
+        "Die Linie kann keine Wand kreuzen. Ziehe zum Zeichnen und tippe auf ein Feld der Linie, um dorthin zurückzugehen."
+      ],
+      "tip": "Ecken und Sackgassen lassen nur einen Weg zu. Zeichne diese zuerst."
+    },
+    "lights": {
+      "name": "Lichter",
+      "tag": "Jeder Druck schaltet ein Kreuz aus Lampen um. Schalte alle an.",
+      "rules": [
+        "Ein Druck auf eine Lampe schaltet sie und die Lampen direkt darüber, darunter, links und rechts um.",
+        "Schalte alle Lampen an.",
+        "Par ist die kleinste Zahl von Drücken, die das Rätsel löst."
+      ],
+      "tip": "Zweimal dieselbe Lampe zu drücken ändert nichts, und die Reihenfolge spielt keine Rolle."
+    }
+  },
+  "about": {
+    "title": "Über Jigu",
+    "p": [
+      "Jigu (지구) ist das koreanische Wort für Erde. Die Seite bietet acht Logikrätsel in drei Größen, 24 Rätsel am Tag, und jedes ist für alle Spieler auf dem Planeten gleich.",
+      "Wortspiele enden an Sprachgrenzen. Logik nicht. Jigu verwendet Ziffern, Farben und Formen, sodass eine Großmutter in Jakarta und ein Student in Berlin ihre Zeiten am selben Gitter vergleichen können.",
+      "Die Rätsel werden in deinem Browser aus dem Kalenderdatum erzeugt. Kein Server führt Buch, und es gibt kein Konto. Dein Fortschritt, deine Zeiten und deine Serie liegen auf deinem eigenen Gerät.",
+      "Jigu ist Open Source unter der MIT-Lizenz. Übersetzungen, Fehlerberichte und Ideen für neue Rätsel sind auf GitHub willkommen."
+    ]
+  }
+}
