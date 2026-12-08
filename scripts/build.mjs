@@ -9,21 +9,26 @@
 //   ASSET_VERSION=abc123           pin the asset folder name instead of hashing the sources
 
 import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, statSync, copyFileSync, existsSync } from 'node:fs';
-import { join, dirname, relative } from 'node:path';
+import { join, dirname, relative, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import config from '../site.config.mjs';
 import { icon } from '../src/js/core/icons.js';
+import { PAPER_GAMES } from '../src/js/core/paper.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'src');
-const OUT = join(ROOT, process.env.OUT || 'dist');
+const OUT = resolve(ROOT, process.env.OUT || 'dist');
 const IDX = process.env.LINK_INDEX ? 'index.html' : '';
 const SITE = (config.siteUrl || '').replace(/\/+$/, '');
 const GAMES = ['sudoku', 'stars', 'binary', 'nonogram', 'mines', 'merge', 'path', 'lights'];
 const LEVELS = ['easy', 'medium', 'hard'];
 const DEF = config.defaultLocale;
 const warnings = [];
+// Support links may be limited to some languages: { label, url, locales: ['ko'] }.
+const supportFor = (L) => (config.monetization.support || []).filter((x) => x && x.url && (!x.locales || x.locales.includes(L)));
+// The paid print pack: one offer, or a list with `locales` like the support links.
+const packFor = (L) => [].concat(config.monetization.pack || []).filter((x) => x && x.url && (!x.locales || x.locales.includes(L)))[0];
 
 // ---------- helpers ----------
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -131,8 +136,9 @@ function shell(p) {
     names: Object.fromEntries(GAMES.map((g) => [g, tr.games[g].name])),
     locales: LOCALES.map((L) => [L, T[L].meta.name, T[L].meta.tag, T[L].meta.hint]),
     ui: tr.ui,
-    mon: { adsense: mon.adsense, sponsor: mon.sponsor, openSlot: mon.openSlot, support: mon.support },
+    mon: { adsense: mon.adsense, sponsor: mon.sponsor, openSlot: mon.openSlot, support: supportFor(p.L) },
     analytics: config.analytics,
+    ...(p.extra || {}),
   };
   const head = [];
   if (SITE) {
@@ -151,9 +157,10 @@ function shell(p) {
   if (p.noindex) head.push('<meta name="robots" content="noindex">');
 
   const langMenu = LOCALES.map((L) => `<a href="${to(L, p.alt ? p.path : '')}" lang="${T[L].meta.tag}" hreflang="${T[L].meta.tag}" data-lang="${L}"${L === p.L ? ' aria-current="true"' : ''}>${esc(T[L].meta.name)}</a>`).join('');
-  const support = (mon.support || [])[0];
+  const support = supportFor(p.L)[0];
   const foot = [
     `<a href="${to(p.L, 'about/')}">${esc(tr.ui.about)}</a>`,
+    `<a href="${to(p.L, 'print/')}">${esc(tr.print.h1)}</a>`,
     `<a href="${to(DEF, 'sponsor/')}">${esc(tr.ui.sponsor)}</a>`,
     `<a href="${to(DEF, 'privacy/')}">${esc(tr.ui.privacy)}</a>`,
     config.repo ? `<a href="${esc(config.repo)}" rel="noopener">${esc(tr.ui.source)}</a>` : '',
@@ -249,6 +256,7 @@ function home(L) {
 <div class="today-head"><h2>${esc(tr.site.today)}</h2><p id="progressText"></p></div>
 <div class="dial" id="dial" aria-hidden="true">${'<i></i>'.repeat(GAMES.length * LEVELS.length)}</div>
 <ul class="cards">${GAMES.map((g) => card(L, g, to, true)).join('')}</ul>
+<p class="print-link"><a href="${to(L, 'print/')}">${icon('print')}<span>${esc(tr.print.h1)}</span></a></p>
 </section>
 <section class="facts">
 <h2>${esc(tr.site.factsTitle)}</h2>
@@ -300,6 +308,31 @@ ${guide}
       operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', isAccessibleForFree: true, inLanguage: tr.meta.tag,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, ...(SITE ? { url: `${SITE}/${ldir(L)}${g}/` } : {}),
     },
+  });
+}
+
+function printPage(L) {
+  const tr = T[L];
+  const sup = supportFor(L)[0];
+  const names = PAPER_GAMES.map((g) => tr.games[g].name).join(', ');
+  const levels = LEVELS.map((lv, i) => `<button type="button" data-level="${lv}" aria-pressed="false"><span class="pips" aria-hidden="true">${[0, 1, 2].map((k) => `<i${k <= i ? ' class="on"' : ''}></i>`).join('')}</span><span>${esc(tr.ui[lv])}</span></button>`).join('');
+  const offer = packFor(L);
+  const pack = offer ? `<p><a class="btn" href="${esc(offer.url)}" target="_blank" rel="noopener" data-pack>${icon('grid')}<span>${esc(tr.print.pack)}</span>${offer.price ? `<b>${esc(offer.price)}</b>` : ''}</a></p>` : '';
+  const body = `<div class="printpage">
+<section class="print-ui">
+<h1>${esc(tr.print.h1)}</h1>
+<p class="lede">${esc(tr.print.lead)}</p>
+<div class="print-actions"><div class="seg" id="plevels">${levels}</div><button class="btn primary" type="button" id="printBtn" disabled>${icon('print')}<span>${esc(tr.ui.print)}</span></button></div>
+${pack}${sup ? `<p><a class="win-support" href="${esc(sup.url)}" target="_blank" rel="noopener">${icon('heart')}<span>${esc(tr.ui.support)}</span></a></p>` : ''}
+</section>
+<div class="papers" id="papers"><p class="building">${esc(tr.ui.building)}</p></div>
+<template id="logoT">${LOGO}</template>
+<noscript><p>JavaScript is needed to build the puzzles.</p></noscript>
+</div>`;
+  const shown = (SITE || '').replace(/^https?:\/\//, '') + (SITE ? '/' + ldir(L) : '');
+  return shell({
+    L, path: 'print/', page: 'print', alt: true, title: `${tr.print.title} | ${config.name}`, desc: fill(tr.print.desc, { games: names }), body, scripts: ['print.js'],
+    extra: { paper: { rules: Object.fromEntries(PAPER_GAMES.map((g) => [g, tr.games[g].rules])), solutions: tr.print.solutions, url: shown.replace(/\/$/, '') || config.name } },
   });
 }
 
@@ -376,7 +409,9 @@ for (const L of LOCALES) {
   }
   write(`${ldir(L)}about/index.html`, about(L));
   urls.push(['about/', true, L]);
-  pages += GAMES.length + 2;
+  write(`${ldir(L)}print/index.html`, printPage(L));
+  urls.push(['print/', true, L]);
+  pages += GAMES.length + 3;
   const tr = T[L];
   const up = L === DEF ? '' : '../';
   write(`${ldir(L)}manifest.webmanifest`, JSON.stringify({
@@ -459,5 +494,6 @@ if (!config.contactEmail) warnings.push('contactEmail is empty: the sponsor page
 if (!config.repo) warnings.push('repo is empty: the footer has no "Source code" link');
 if (!client) warnings.push('adsense.client is empty: ad slots stay hidden');
 if (!(config.monetization.support || []).length) warnings.push('support is empty: no "Support" link is shown');
+if (!packFor(DEF)) warnings.push('pack.url is empty: the print page does not offer the paid puzzle pack');
 console.log(`Built ${pages} pages in ${LOCALES.length} languages -> ${relative(ROOT, OUT)}/ (assets ${V})`);
 for (const w of warnings) console.log('  note: ' + w);

@@ -74,7 +74,16 @@
     "license": "Open Source unter der MIT-Lizenz.",
     "install": "Zum Startbildschirm hinzufügen",
     "installIos": "Tippe auf Teilen und dann auf „Zum Home-Bildschirm“.",
-    "home": "Start"
+    "home": "Start",
+    "print": "Drucken"
+  },
+  "print": {
+    "title": "Logikrätsel zum Ausdrucken, jeden Tag neu",
+    "desc": "Drucke die fünf Logikrätsel von heute: {games}. Drei Seiten mit Lösungen, kostenlos, jeden Tag neu.",
+    "h1": "Die Rätsel von heute auf Papier",
+    "lead": "Fünf Rätsel auf drei Seiten, jeden Tag neu. Die Lösungen stehen auf der letzten Seite.",
+    "solutions": "Lösungen",
+    "pack": "100 weitere Rätsel in einem PDF"
   },
   "games": {
     "sudoku": {

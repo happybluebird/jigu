@@ -74,7 +74,16 @@
     "license": "Código aberto sob a licença MIT.",
     "install": "Adicionar à tela inicial",
     "installIos": "Toque em Compartilhar e depois em “Adicionar à Tela de Início”.",
-    "home": "Início"
+    "home": "Início",
+    "print": "Imprimir"
+  },
+  "print": {
+    "title": "Quebra-cabeças de lógica para imprimir, novos todos os dias",
+    "desc": "Imprima os cinco quebra-cabeças de lógica de hoje: {games}. Três páginas com soluções, grátis, novos todos os dias.",
+    "h1": "Os quebra-cabeças de hoje, no papel",
+    "lead": "Cinco quebra-cabeças em três páginas, novos todos os dias. As soluções estão na última página.",
+    "solutions": "Soluções",
+    "pack": "Mais 100 quebra-cabeças em um PDF"
   },
   "games": {
     "sudoku": {

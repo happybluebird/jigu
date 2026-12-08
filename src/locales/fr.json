@@ -74,7 +74,16 @@
     "license": "Open source sous licence MIT.",
     "install": "Ajouter à l'écran d'accueil",
     "installIos": "Touchez Partager, puis « Sur l'écran d'accueil ».",
-    "home": "Accueil"
+    "home": "Accueil",
+    "print": "Imprimer"
+  },
+  "print": {
+    "title": "Casse-têtes logiques à imprimer, nouveaux chaque jour",
+    "desc": "Imprimez les cinq casse-têtes logiques du jour : {games}. Trois pages avec les solutions, gratuit, nouveau chaque jour.",
+    "h1": "Les casse-têtes du jour, sur papier",
+    "lead": "Cinq casse-têtes sur trois pages, nouveaux chaque jour. Les solutions sont à la dernière page.",
+    "solutions": "Solutions",
+    "pack": "100 casse-têtes de plus dans un PDF"
   },
   "games": {
     "sudoku": {

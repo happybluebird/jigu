@@ -4,14 +4,11 @@
 
 import { $, $$, h, cfg, t, localUrl } from './core/dom.js';
 import { icon } from './core/icons.js';
-import { makeRng } from './core/rng.js';
+import { makeRng, GEN } from './core/rng.js';
 import { store, ymd, isYmd, addDays, dayDiff, dayLabel, fmtTime, untilMidnight } from './core/util.js';
 import * as P from './core/progress.js';
 import { dotText } from './core/dots.js';
 import { showStreak, track } from './site.js';
-
-// Bump when any generator changes: saved progress must never meet a different puzzle.
-const GEN = 1;
 
 const c = cfg();
 const game = c.game;

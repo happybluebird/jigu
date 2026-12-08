@@ -74,7 +74,16 @@
     "license": "Sumber terbuka dengan lisensi MIT.",
     "install": "Tambahkan ke layar utama",
     "installIos": "Ketuk Bagikan, lalu “Tambah ke Layar Utama”.",
-    "home": "Beranda"
+    "home": "Beranda",
+    "print": "Cetak"
+  },
+  "print": {
+    "title": "Teka-teki logika siap cetak, baru setiap hari",
+    "desc": "Cetak lima teka-teki logika hari ini: {games}. Tiga halaman dengan jawaban, gratis, baru setiap hari.",
+    "h1": "Teka-teki hari ini di atas kertas",
+    "lead": "Lima teka-teki dalam tiga halaman, baru setiap hari. Jawaban ada di halaman terakhir.",
+    "solutions": "Jawaban",
+    "pack": "100 teka-teki lagi dalam satu PDF"
   },
   "games": {
     "sudoku": {

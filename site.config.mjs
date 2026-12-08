@@ -35,9 +35,18 @@ export default {
     openSlot: true,
     sponsor: null,
 
-    // 3. Support links (footer and the "Solved" dialog). The first one is featured.
-    //    [{ label: 'GitHub Sponsors', url: 'https://github.com/sponsors/YOUR-NAME' }]
+    // 3. Support links (footer, print page and the "Solved" dialog). The first
+    //    link that fits the page language is shown. Add `locales` to show a link
+    //    only in some editions, for example a domestic transfer link:
+    //    [{ label: 'Toss', url: 'https://toss.me/YOUR-ID', locales: ['ko'] },
+    //     { label: 'Ko-fi', url: 'https://ko-fi.com/YOUR-NAME' }]
     support: [],
+
+    // 4. Paid print pack: the PDF made by `node scripts/make-pack.mjs`.
+    //    Put the shop page here and the print page starts to offer it.
+    //    pack: { url: 'https://ko-fi.com/s/XXXXXXXX', price: '$4' }
+    //    A list with `locales` works too, as for the support links above.
+    pack: { url: '', price: '' },
   },
 
   // Pick at most one. Cloudflare, Plausible and GoatCounter use no cookies.

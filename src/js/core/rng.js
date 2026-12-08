@@ -2,6 +2,11 @@
 // ("sudoku|hard|2026-12-01|1"), so every player on Earth gets the same grid.
 // Integer math only: the output is identical in every JavaScript engine.
 
+// Bump when any generator changes: saved progress must never meet a different puzzle.
+export const GEN = 1;
+// The seed of a daily puzzle. The play page and the print page must agree on it.
+export const dailySeed = (game, level, date) => `${game}|${level}|${date}|${GEN}`;
+
 export function hash(str) {
   let h = 2166136261;
   for (let i = 0; i < str.length; i++) {

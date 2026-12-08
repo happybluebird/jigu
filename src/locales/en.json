@@ -77,7 +77,16 @@
     "license": "Open source under the MIT licence.",
     "install": "Add to home screen",
     "installIos": "Tap the Share button, then “Add to Home Screen”.",
-    "home": "Home"
+    "home": "Home",
+    "print": "Print"
+  },
+  "print": {
+    "title": "Printable logic puzzles, new every day",
+    "desc": "Print today's five logic puzzles: {games}. Three pages with solutions, free, new every day.",
+    "h1": "Today's puzzles on paper",
+    "lead": "Five puzzles on three pages, new every day. The solutions are on the last page.",
+    "solutions": "Solutions",
+    "pack": "100 more puzzles in one PDF"
   },
   "games": {
     "sudoku": {

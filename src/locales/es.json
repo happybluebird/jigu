@@ -74,7 +74,16 @@
     "license": "Código abierto con licencia MIT.",
     "install": "Añadir a la pantalla de inicio",
     "installIos": "Toca Compartir y luego «Añadir a pantalla de inicio».",
-    "home": "Inicio"
+    "home": "Inicio",
+    "print": "Imprimir"
+  },
+  "print": {
+    "title": "Rompecabezas de lógica para imprimir, nuevos cada día",
+    "desc": "Imprime los cinco rompecabezas de lógica de hoy: {games}. Tres páginas con soluciones, gratis, nuevos cada día.",
+    "h1": "Los rompecabezas de hoy, en papel",
+    "lead": "Cinco rompecabezas en tres páginas, nuevos cada día. Las soluciones están en la última página.",
+    "solutions": "Soluciones",
+    "pack": "100 rompecabezas más en un PDF"
   },
   "games": {
     "sudoku": {

@@ -23,6 +23,7 @@ const P = {
   grid: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16M12 4v16"/>',
   install: '<rect x="6" y="3" width="12" height="18" rx="3"/><path d="M12 8v6M9 11.5l3 3 3-3"/>',
   home: '<path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/>',
+  print: '<path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/>',
   code: '<path d="m8 7-5 5 5 5M16 7l5 5-5 5"/>',
 };
 

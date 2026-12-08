@@ -13,7 +13,8 @@
 - **Unique, fair puzzles.** Each generator proves its puzzle has exactly one solution, and Sudoku, Binary, Nonogram and Mines are checked against a human-style solver so no guessing is needed.
 - **16 languages** as static pages with `hreflang` links, a sitemap and structured data: English, Korean, Japanese, Chinese (Simplified and Traditional), Spanish, Portuguese, French, German, Italian, Russian, Turkish, Arabic, Hindi, Indonesian and Vietnamese.
 - **Daily habit loop**: streaks, an archive of earlier days, unlimited practice puzzles, challenge links and a spoiler-free share text.
-- **Revenue modules** you switch on in one file: display ads, a direct sponsor slot, support links and analytics. See [docs/REVENUE.md](docs/REVENUE.md).
+- **A print page** in every language: today's five pencil puzzles on three sheets with solutions, straight from the browser's print dialog.
+- **Revenue modules** you switch on in one file: support links per language, a paid print pack (`scripts/make-pack.mjs` builds the 100-puzzle PDF), a direct sponsor slot, display ads and analytics. See [docs/REVENUE.md](docs/REVENUE.md).
 - **Zero dependencies.** Plain HTML, CSS and JavaScript modules. The build script and the tests need only Node 20 or newer.
 - **Home-screen app.** Glass interface, an "Add to home screen" button (with the Safari steps on iOS), and an app dock for the eight games when launched from the home screen. Works offline once visited.
 - Light and dark themes, keyboard play, right-to-left layout for Arabic.
