@@ -75,13 +75,14 @@
     "install": "Ana ekrana ekle",
     "installIos": "Paylaş'a, ardından “Ana Ekrana Ekle”ye dokun.",
     "home": "Ana sayfa",
-    "print": "Yazdır"
+    "print": "Yazdır",
+    "large": "Büyük baskı"
   },
   "print": {
     "title": "Yazdırılabilir mantık bulmacaları, her gün yeni",
     "desc": "Bugünün beş mantık bulmacasını yazdır: {games}. Çözümleriyle üç sayfa, ücretsiz, her gün yeni.",
     "h1": "Bugünün bulmacaları kâğıtta",
-    "lead": "Üç sayfada beş bulmaca, her gün yeni. Çözümler son sayfada.",
+    "lead": "{pages} sayfada beş bulmaca, her gün yeni. Çözümler son sayfada.",
     "solutions": "Çözümler",
     "pack": "Tek PDF'te 100 bulmaca daha"
   },

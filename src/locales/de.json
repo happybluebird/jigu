@@ -75,13 +75,14 @@
     "install": "Zum Startbildschirm hinzufügen",
     "installIos": "Tippe auf Teilen und dann auf „Zum Home-Bildschirm“.",
     "home": "Start",
-    "print": "Drucken"
+    "print": "Drucken",
+    "large": "Großdruck"
   },
   "print": {
     "title": "Logikrätsel zum Ausdrucken, jeden Tag neu",
     "desc": "Drucke die fünf Logikrätsel von heute: {games}. Drei Seiten mit Lösungen, kostenlos, jeden Tag neu.",
     "h1": "Die Rätsel von heute auf Papier",
-    "lead": "Fünf Rätsel auf drei Seiten, jeden Tag neu. Die Lösungen stehen auf der letzten Seite.",
+    "lead": "Fünf Rätsel auf {pages} Seiten, jeden Tag neu. Die Lösungen stehen auf der letzten Seite.",
     "solutions": "Lösungen",
     "pack": "100 weitere Rätsel in einem PDF"
   },

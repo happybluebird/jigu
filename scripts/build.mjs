@@ -321,8 +321,8 @@ function printPage(L) {
   const body = `<div class="printpage">
 <section class="print-ui">
 <h1>${esc(tr.print.h1)}</h1>
-<p class="lede">${esc(tr.print.lead)}</p>
-<div class="print-actions"><div class="seg" id="plevels">${levels}</div><button class="btn primary" type="button" id="printBtn" disabled>${icon('print')}<span>${esc(tr.ui.print)}</span></button></div>
+<p class="lede" id="plede">${esc(fill(tr.print.lead, { pages: 3 }))}</p>
+<div class="print-actions"><div class="seg" id="plevels">${levels}</div><button class="btn" type="button" id="bigBtn" aria-pressed="false">${icon('zoom')}<span>${esc(tr.ui.large)}</span></button><button class="btn primary" type="button" id="printBtn" disabled>${icon('print')}<span>${esc(tr.ui.print)}</span></button></div>
 ${pack}${sup ? `<p><a class="win-support" href="${esc(sup.url)}" target="_blank" rel="noopener">${icon('heart')}<span>${esc(tr.ui.support)}</span></a></p>` : ''}
 </section>
 <div class="papers" id="papers"><p class="building">${esc(tr.ui.building)}</p></div>
@@ -332,7 +332,7 @@ ${pack}${sup ? `<p><a class="win-support" href="${esc(sup.url)}" target="_blank"
   const shown = (SITE || '').replace(/^https?:\/\//, '') + (SITE ? '/' + ldir(L) : '');
   return shell({
     L, path: 'print/', page: 'print', alt: true, title: `${tr.print.title} | ${config.name}`, desc: fill(tr.print.desc, { games: names }), body, scripts: ['print.js'],
-    extra: { paper: { rules: Object.fromEntries(PAPER_GAMES.map((g) => [g, tr.games[g].rules])), solutions: tr.print.solutions, url: shown.replace(/\/$/, '') || config.name } },
+    extra: { paper: { rules: Object.fromEntries(PAPER_GAMES.map((g) => [g, tr.games[g].rules])), solutions: tr.print.solutions, lead: tr.print.lead, url: shown.replace(/\/$/, '') || config.name } },
   });
 }
 

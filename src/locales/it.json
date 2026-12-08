@@ -75,13 +75,14 @@
     "install": "Aggiungi alla schermata Home",
     "installIos": "Tocca Condividi, poi «Aggiungi alla schermata Home».",
     "home": "Home",
-    "print": "Stampa"
+    "print": "Stampa",
+    "large": "Caratteri grandi"
   },
   "print": {
     "title": "Rompicapi logici da stampare, nuovi ogni giorno",
     "desc": "Stampa i cinque rompicapi logici di oggi: {games}. Tre pagine con le soluzioni, gratis, nuovi ogni giorno.",
     "h1": "I rompicapi di oggi, su carta",
-    "lead": "Cinque rompicapi in tre pagine, nuovi ogni giorno. Le soluzioni sono nell'ultima pagina.",
+    "lead": "Cinque rompicapi in {pages} pagine, nuovi ogni giorno. Le soluzioni sono nell'ultima pagina.",
     "solutions": "Soluzioni",
     "pack": "Altri 100 rompicapi in un PDF"
   },

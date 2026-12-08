@@ -8,6 +8,8 @@
 //   PACK_LANG=en           any language in src/locales (rules and labels)
 //   PAPER=a4               a4 or letter
 //   PACK_VOL=1             volume number on the cover
+//   PACK_EDITION=standard  standard (100 puzzles, two per page) or large (60 easier puzzles,
+//                          one per page with its rules, for classrooms and large-print readers)
 //   OUT=pack               output folder
 //   CHROME=/path/to/chrome also write the PDF (Chrome or Chromium, headless)
 
@@ -24,25 +26,37 @@ const SEED = process.env.PACK_SEED || 'jigu-open-pack';
 const LANG = process.env.PACK_LANG || 'en';
 const PAPER = (process.env.PAPER || 'a4').toLowerCase() === 'letter' ? 'letter' : 'a4';
 const VOL = process.env.PACK_VOL || '1';
+const LARGE = process.env.PACK_EDITION === 'large';
 const OUT = resolve(ROOT, process.env.OUT || 'pack');
 const SITE = (process.env.SITE_URL || config.siteUrl || '').replace(/\/+$/, '');
 
-// How many puzzles of each size go in the book: 100 in total.
-const PLAN = {
-  sudoku: { easy: 8, medium: 8, hard: 8 },
-  binary: { easy: 6, medium: 7, hard: 7 },
-  nonogram: { easy: 4, medium: 8, hard: 8 },
-  stars: { easy: 6, medium: 6, hard: 6 },
-  path: { easy: 6, medium: 6, hard: 6 },
-};
+// How many puzzles of each size go in the book: 100 in the standard edition,
+// 60 easier ones in the large edition.
+const PLAN = LARGE
+  ? {
+      sudoku: { easy: 12, medium: 6, hard: 0 },
+      binary: { easy: 8, medium: 4, hard: 0 },
+      nonogram: { easy: 8, medium: 4, hard: 0 },
+      stars: { easy: 8, medium: 0, hard: 0 },
+      path: { easy: 8, medium: 2, hard: 0 },
+    }
+  : {
+      sudoku: { easy: 8, medium: 8, hard: 8 },
+      binary: { easy: 6, medium: 7, hard: 7 },
+      nonogram: { easy: 4, medium: 8, hard: 8 },
+      stars: { easy: 6, medium: 6, hard: 6 },
+      path: { easy: 6, medium: 6, hard: 6 },
+    };
 const LEVELS = ['easy', 'medium', 'hard'];
 
 // The few sentences the site does not already have.
 const TEXT = {
   en: {
     title: 'Print Pack',
+    titleLarge: 'Large Print Pack',
     vol: 'Volume {n}',
     line: 'logic puzzles for a pencil',
+    lineLarge: 'large-print logic puzzles, one to a page',
     promise: 'Every puzzle has exactly one solution, checked by a solver. The solutions are at the back.',
     how: 'How to solve',
     solutions: 'Solutions',
@@ -51,8 +65,10 @@ const TEXT = {
   },
   ko: {
     title: '프린트 팩',
+    titleLarge: '큰글씨 팩',
     vol: '{n}권',
     line: '연필로 푸는 로직 퍼즐',
+    lineLarge: '한 장에 하나씩 푸는 큰글씨 로직 퍼즐',
     promise: '모든 퍼즐의 정답은 하나뿐이며, 풀이 프로그램으로 확인했습니다. 정답은 책 뒤쪽에 있습니다.',
     how: '푸는 법',
     solutions: '정답',
@@ -67,7 +83,8 @@ if (LANG !== 'en') {
   const raw = JSON.parse(readFileSync(join(ROOT, 'src/locales', LANG + '.json'), 'utf8'));
   tr = { ...en, ...raw, ui: { ...en.ui, ...raw.ui }, games: { ...en.games, ...raw.games }, print: { ...en.print, ...raw.print } };
 }
-const tx = TEXT[LANG] || TEXT.en;
+const tx = { ...(TEXT[LANG] || TEXT.en) };
+if (LARGE) Object.assign(tx, { title: tx.titleLarge, line: tx.lineLarge });
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const fill = (s, vars) => Object.entries(vars).reduce((a, [k, v]) => a.split(`{${k}}`).join(v), s);
 
@@ -105,7 +122,8 @@ const page = (cls, body, label = '') => {
 
 const total = puzzles.length;
 const counts = PAPER_GAMES.map((g) => `<li><b>${LEVELS.reduce((a, lv) => a + PLAN[g][lv], 0)}</b><span>${esc(tr.games[g].name)}</span></li>`).join('');
-const sample = PAPER_GAMES.map((g) => drawPuzzle(g, puzzles.find((x) => x.game === g && x.level === 'medium').p).svg);
+const pick = (g, lv) => (puzzles.find((x) => x.game === g && x.level === lv) || puzzles.find((x) => x.game === g)).p;
+const sample = PAPER_GAMES.map((g) => drawPuzzle(g, pick(g, 'medium')).svg);
 const html = [];
 
 html.push(page('cover', `<div class="cover-top">${LOGO}<span>${esc(fill(tx.vol, { n: VOL }))}</span></div>
@@ -115,18 +133,20 @@ html.push(page('cover', `<div class="cover-top">${LOGO}<span>${esc(fill(tx.vol, 
 <p class="cover-note">${esc(tx.promise)}</p></div>`));
 
 html.push(page('how', `<h2>${esc(tx.how)}</h2>
-<div class="how-list">${PAPER_GAMES.map((g) => `<article><div class="how-art">${drawPuzzle(g, puzzles.find((x) => x.game === g && x.level === 'easy').p, true).svg}</div><div><h3>${esc(tr.games[g].name)}</h3><ul>${paperRules(g, tr.games[g].rules).map((r) => `<li>${esc(r)}</li>`).join('')}</ul><p><b>${esc(tr.ui.tipLabel)}.</b> ${esc(tr.games[g].tip)}</p></div></article>`).join('')}</div>`, tx.how));
+<div class="how-list">${PAPER_GAMES.map((g) => `<article><div class="how-art">${drawPuzzle(g, pick(g, 'easy'), true).svg}</div><div><h3>${esc(tr.games[g].name)}</h3><ul>${paperRules(g, tr.games[g].rules).map((r) => `<li>${esc(r)}</li>`).join('')}</ul><p><b>${esc(tr.ui.tipLabel)}.</b> ${esc(tr.games[g].tip)}</p></div></article>`).join('')}</div>`, tx.how));
 
-const block = (x) => `<article class="pz"><header><b>${x.no}</b><span>${esc(tr.games[x.game].name)}</span>${pips(x.level)}<span class="lv">${esc(tr.ui[x.level])}</span></header><div class="pz-art">${drawPuzzle(x.game, x.p).svg}</div></article>`;
+// In the large edition every sheet carries its own rules, so it can be handed out alone.
+const rulesOf = (g) => `<ul class="pz-rules">${paperRules(g, tr.games[g].rules).map((r) => `<li>${esc(r)}</li>`).join('')}</ul>`;
+const block = (x) => `<article class="pz"><header><b>${x.no}</b><span>${esc(tr.games[x.game].name)}</span>${pips(x.level)}<span class="lv">${esc(tr.ui[x.level])}</span></header>${LARGE ? rulesOf(x.game) : ''}<div class="pz-art">${drawPuzzle(x.game, x.p).svg}</div></article>`;
 for (const g of PAPER_GAMES) {
   const list = puzzles.filter((x) => x.game === g);
   for (let i = 0; i < list.length; ) {
     // A 15x15 nonogram needs the whole page; everything else shares a page.
-    const big = g === 'nonogram' && list[i].level === 'hard';
+    const big = LARGE || (g === 'nonogram' && list[i].level === 'hard');
     const take = big ? 1 : 2;
     const group = list.slice(i, i + take);
     i += take;
-    html.push(page(big ? 'one' : 'two', group.map(block).join(''), tr.games[g].name));
+    html.push(page(big ? (LARGE ? 'one large' : 'one') : 'two', group.map(block).join(''), tr.games[g].name));
   }
 }
 
@@ -188,6 +208,12 @@ h2 { font-size: 26pt; line-height: 1.1; letter-spacing: -0.01em; margin-bottom: 
 .one { padding-bottom: 22mm; }
 .one .pz-art { align-items: flex-start; }
 .one .pz-art svg { width: 100%; height: auto; max-height: 100%; }
+.large .pz header { font-size: 15pt; }
+.large .pz header b { font-size: 26pt; min-width: 13mm; }
+.large .pz header .lv { font-size: 11pt; }
+.pz-rules { padding-inline-start: 1.1em; display: grid; gap: 1mm; font-size: 14pt; line-height: 1.4; margin-bottom: 3mm; }
+.large .pz-art { justify-content: center; }
+.large .pz-art svg { width: 100%; height: auto; max-height: 100%; }
 
 .answer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5mm 6mm; }
 .answer-grid figure { display: grid; gap: 1.2mm; align-content: end; }
@@ -210,7 +236,7 @@ ${html.join('\n')}
 `;
 
 mkdirSync(OUT, { recursive: true });
-const base = `jigu-print-pack-vol${VOL}-${LANG}-${PAPER}`;
+const base = `jigu-${LARGE ? 'large-' : ''}print-pack-vol${VOL}-${LANG}-${PAPER}`;
 const file = join(OUT, base + '.html');
 writeFileSync(file, doc);
 console.log(`${total} puzzles on ${pageNo} pages -> ${file}`);

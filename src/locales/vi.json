@@ -75,13 +75,14 @@
     "install": "Thêm vào màn hình chính",
     "installIos": "Chạm nút Chia sẻ, rồi chọn “Thêm vào Màn hình chính”.",
     "home": "Trang chủ",
-    "print": "In"
+    "print": "In",
+    "large": "Chữ lớn"
   },
   "print": {
     "title": "Câu đố logic để in, mới mỗi ngày",
     "desc": "In năm câu đố logic hôm nay: {games}. Ba trang kèm lời giải, miễn phí, mới mỗi ngày.",
     "h1": "Câu đố hôm nay trên giấy",
-    "lead": "Năm câu đố trong ba trang, mới mỗi ngày. Lời giải nằm ở trang cuối.",
+    "lead": "Năm câu đố trong {pages} trang, mới mỗi ngày. Lời giải nằm ở trang cuối.",
     "solutions": "Lời giải",
     "pack": "Thêm 100 câu đố trong một tệp PDF"
   },

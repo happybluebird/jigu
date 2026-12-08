@@ -19,6 +19,8 @@ try {
 
 let level = store.get('printLevel');
 if (!c.levels.includes(level)) level = 'medium';
+// Large print: one puzzle to a sheet, for classrooms and for readers who want bigger cells.
+let big = store.get('printBig') === true;
 let mods = null;
 
 function block(game, puzzle) {
@@ -55,7 +57,10 @@ function render() {
     h('div', { class: 'pz-text' }, h('h2', {}, c.paper.solutions)),
     h('div', { class: 'sol-row' }, PAPER_GAMES.map((g, i) => h('figure', {}, h('div', { html: drawPuzzle(g, puzzles[i], true).svg }), h('figcaption', {}, c.names[g])))),
   );
-  papers.replaceChildren(sheet(blocks[0], blocks[1]), sheet(blocks[2], blocks[3]), sheet(blocks[4], solutions));
+  papers.classList.toggle('one', big);
+  $('#plede').textContent = c.paper.lead.split('{pages}').join(big ? 6 : 3);
+  if (big) papers.replaceChildren(...blocks.map((b) => sheet(b)), sheet(solutions));
+  else papers.replaceChildren(sheet(blocks[0], blocks[1]), sheet(blocks[2], blocks[3]), sheet(blocks[4], solutions));
   $('#printBtn').disabled = false;
 }
 
@@ -68,8 +73,16 @@ function setLevel(next) {
 }
 
 for (const b of $$('#plevels button')) b.addEventListener('click', () => setLevel(b.dataset.level));
+const bigBtn = $('#bigBtn');
+bigBtn.setAttribute('aria-pressed', String(big));
+bigBtn.addEventListener('click', () => {
+  big = !big;
+  store.set('printBig', big);
+  bigBtn.setAttribute('aria-pressed', String(big));
+  if (mods) render();
+});
 $('#printBtn').addEventListener('click', () => {
-  track('print', { level });
+  track('print', { level, large: big });
   window.print();
 });
 for (const a of $$('[data-pack]')) a.addEventListener('click', () => track('pack', { level }));
