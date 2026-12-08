@@ -2,6 +2,8 @@
 
 **Daily logic puzzles for everyone on Earth.** Eight puzzles in three sizes, 24 a day, the same for every player, with no words to translate. *Jigu* (지구) is Korean for Earth.
 
+**Play it: https://happybluebird.github.io/jigu/** · [print today's puzzles](https://happybluebird.github.io/jigu/print/)
+
 ![Jigu home page](docs/screenshot.png)
 
 한국어 안내: [README.ko.md](README.ko.md)

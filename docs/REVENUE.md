@@ -88,6 +88,14 @@ Pick one. Cloudflare Web Analytics, Plausible and GoatCounter work without cooki
 
 Paste the verification codes into `verification`, deploy, then submit `sitemap.xml` in Google Search Console, Bing Webmaster Tools and Naver Search Advisor. The sitemap lists every page in every language with its alternates.
 
+## IndexNow
+
+```js
+indexNow: 'a-key-you-make-up',
+```
+
+With a key set, the build publishes `KEY.txt` and `indexnow.json`, and the deploy workflow posts the page list to IndexNow after each deploy. Bing, Naver, Yandex and Seznam read it; Google does not, so submit the sitemap in Google Search Console as well.
+
 ## Sources
 
 - AdSense eligibility: https://support.google.com/adsense/answer/9724

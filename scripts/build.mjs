@@ -440,6 +440,12 @@ if (SITE) {
   });
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.join('\n')}\n</urlset>\n`);
   write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+  // IndexNow: the key file proves ownership, and the workflow posts indexnow.json after each deploy.
+  const inKey = String(config.indexNow || '');
+  if (/^[A-Za-z0-9-]{8,128}$/.test(inKey)) {
+    write(`${inKey}.txt`, inKey);
+    write('indexnow.json', JSON.stringify({ host: new URL(SITE).host, key: inKey, keyLocation: `${SITE}/${inKey}.txt`, urlList: urls.map(([path, , L]) => `${SITE}/${ldir(L)}${path}`) }));
+  } else if (inKey) warnings.push('indexNow must be 8 to 128 letters, digits or dashes: it was ignored');
 } else {
   write('robots.txt', 'User-agent: *\nAllow: /\n');
   warnings.push('SITE_URL is not set: canonical links, hreflang tags and sitemap.xml were left out');

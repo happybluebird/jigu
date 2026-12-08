@@ -1,5 +1,7 @@
 # Jigu (지구) 한국어 안내
 
+바로 해 보기: https://happybluebird.github.io/jigu/ko/ · [오늘의 퍼즐 인쇄](https://happybluebird.github.io/jigu/ko/print/)
+
 전 세계가 같은 문제를 푸는 매일 로직 퍼즐 사이트입니다. 퍼즐 8종 × 3단계 = 하루 24문제. 글자를 쓰지 않아서 16개 언어 페이지가 같은 판을 공유합니다.
 
 ## 1. 배포 (약 5분)

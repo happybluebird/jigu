@@ -54,4 +54,9 @@ export default {
 
   // Search console verification codes (the content="" value of each meta tag).
   verification: { google: '', bing: '', naver: '' },
+
+  // IndexNow key: 8 to 128 letters and digits you make up. When set, each deploy tells
+  // Bing, Naver, Yandex and Seznam which pages exist, with no account needed.
+  // The key is public by design (the build publishes it as KEY.txt). Empty switches it off.
+  indexNow: '4ef03f44bddd02684ea6a86b7665d5f3',
 };
