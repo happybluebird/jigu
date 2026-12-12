@@ -8,8 +8,8 @@
   "site": {
     "title": "Jigu : des casse-têtes logiques quotidiens pour toute la planète",
     "desc": "Huit casse-têtes logiques en trois tailles, nouveaux chaque jour et identiques pour tous les joueurs de la planète. Aucun mot à traduire, pas de compte, gratuit.",
-    "h1": "Une planète. Une série de casse-têtes par jour.",
-    "sub": "À minuit, 24 casse-têtes logiques arrivent. Toute la planète reçoit les mêmes, et aucun ne demande le moindre mot.",
+    "h1": "Illuminez le monde, un casse-tête à la fois.",
+    "sub": "Chaque nuit à minuit, 24 casse-têtes s'ouvrent pour le monde entier.",
     "cta": "Jouer aux casse-têtes du jour",
     "today": "Casse-têtes du jour",
     "mapNote": "La ligne pointillée marque minuit. À l'est, les casse-têtes de demain sont déjà ouverts.",
@@ -80,7 +80,10 @@
     "installIos": "Touchez Partager, puis « Sur l'écran d'accueil ».",
     "home": "Accueil",
     "print": "Imprimer",
-    "large": "Gros caractères"
+    "large": "Gros caractères",
+    "lostTitle": "Vous êtes perdu ?",
+    "lostText": "Cette page est introuvable.",
+    "lostCta": "Retour à Jigu"
   },
   "print": {
     "title": "Casse-têtes logiques à imprimer, nouveaux chaque jour",

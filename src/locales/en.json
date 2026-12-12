@@ -8,8 +8,8 @@
   "site": {
     "title": "Jigu: daily logic puzzles for everyone on Earth",
     "desc": "Eight logic puzzles in three sizes, new every day and identical for every player on Earth. No words to translate, no account, free.",
-    "h1": "One planet. One set of puzzles a day.",
-    "sub": "24 logic puzzles arrive at your midnight. Everyone on Earth gets the same ones, and none of them needs a single word.",
+    "h1": "Light up the world, one puzzle at a time.",
+    "sub": "Every midnight, 24 new puzzles open for the whole world to solve together.",
     "cta": "Play today's puzzles",
     "today": "Today's puzzles",
     "mapNote": "The dotted line is midnight. East of it, tomorrow's puzzles are already open.",
@@ -83,7 +83,10 @@
     "installIos": "Tap the Share button, then “Add to Home Screen”.",
     "home": "Home",
     "print": "Print",
-    "large": "Large print"
+    "large": "Large print",
+    "lostTitle": "Lost your way?",
+    "lostText": "We couldn't find this page.",
+    "lostCta": "Back to Jigu"
   },
   "print": {
     "title": "Printable logic puzzles, new every day",

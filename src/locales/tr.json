@@ -8,8 +8,8 @@
   "site": {
     "title": "Jigu: tüm dünya için günlük mantık bulmacaları",
     "desc": "Üç boyutta sekiz mantık bulmacası. Her gün yeni, dünyadaki her oyuncu için aynı. Çevrilecek kelime yok, hesap yok, ücretsiz.",
-    "h1": "Tek gezegen. Günde tek bulmaca seti.",
-    "sub": "Gece yarısı 24 mantık bulmacası gelir. Dünyadaki herkes aynılarını alır ve hiçbiri tek bir kelime gerektirmez.",
+    "h1": "Dünyayı bulmaca bulmaca aydınlat.",
+    "sub": "Her gece yarısı, tüm dünyanın birlikte çözdüğü 24 bulmaca açılır.",
     "cta": "Bugünün bulmacalarını oyna",
     "today": "Bugünün bulmacaları",
     "mapNote": "Noktalı çizgi gece yarısıdır. Doğusunda yarının bulmacaları çoktan açıldı.",
@@ -80,7 +80,10 @@
     "installIos": "Paylaş'a, ardından “Ana Ekrana Ekle”ye dokun.",
     "home": "Ana sayfa",
     "print": "Yazdır",
-    "large": "Büyük baskı"
+    "large": "Büyük baskı",
+    "lostTitle": "Yolunu mu kaybettin?",
+    "lostText": "Bu sayfayı bulamadık.",
+    "lostCta": "Jigu'ya dön"
   },
   "print": {
     "title": "Yazdırılabilir mantık bulmacaları, her gün yeni",

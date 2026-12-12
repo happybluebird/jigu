@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 import config from '../site.config.mjs';
 import { icon } from '../src/js/core/icons.js';
 import { PAPER_GAMES } from '../src/js/core/paper.js';
+import { dotText } from '../src/js/core/dots.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'src');
@@ -185,7 +186,7 @@ function shell(p) {
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="${esc(config.name)}">
-<meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0b1937" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="${root}icons/icon.svg" type="image/svg+xml">
 <link rel="icon" href="${root}icons/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="${root}icons/apple-touch-icon.png">
@@ -249,7 +250,7 @@ function home(L) {
 </div>
 <div class="hero-text">
 <h1>${esc(tr.site.h1)}</h1>
-<p class="lede">${esc(tr.site.sub)} ${esc(tr.ui.lightCity)}</p>
+<p class="lede">${esc(tr.site.sub)}</p>
 <div class="city-album" hidden>
 <div id="postcard" aria-live="polite" aria-atomic="true"></div>
 <div class="city-nav" dir="ltr">
@@ -426,7 +427,7 @@ for (const L of LOCALES) {
   const up = L === DEF ? '' : '../';
   write(`${ldir(L)}manifest.webmanifest`, JSON.stringify({
     name: config.name, short_name: config.name, description: tr.site.desc, lang: tr.meta.tag, dir: tr.meta.dir,
-    id: './', start_url: './' + IDX, scope: L === DEF ? './' : '../', display: 'standalone', orientation: 'portrait', categories: ['games', 'puzzle'], background_color: '#212529', theme_color: '#212529',
+    id: './', start_url: './' + IDX, scope: L === DEF ? './' : '../', display: 'standalone', orientation: 'portrait', categories: ['games', 'puzzle'], background_color: '#0b1937', theme_color: '#0b1937',
     shortcuts: GAMES.slice(0, 4).map((g) => ({ name: tr.games[g].name, url: `./${g}/${IDX}`, icons: [{ src: `${up}icons/icon-192.png`, sizes: '192x192' }] })),
     icons: [
       { src: `${up}icons/icon-192.png`, sizes: '192x192', type: 'image/png' },
@@ -441,7 +442,28 @@ urls.push(['privacy/', false, DEF], ['sponsor/', false, DEF]);
 pages += 2;
 
 const homeUrl = SITE ? SITE + '/' : '/';
-write('404.html', `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found | ${esc(config.name)}</title><meta name="robots" content="noindex"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;font:17px/1.5 system-ui,sans-serif;background:#212529;color:#eaf0fa;text-align:center;padding:24px}a{display:inline-block;margin-top:16px;padding:12px 20px;border-radius:999px;background:#ffc247;color:#212529;font-weight:700;text-decoration:none}</style></head><body><div><p>${esc(en.ui.notFound)}</p><a href="${homeUrl}">${esc(en.ui.goHome)}</a></div></body></html>`);
+// 404: one page for every language. GitHub Pages serves it for any missing path, so it
+// reads the language from the path (or the browser) and swaps the text in place.
+{
+  const lost = Object.fromEntries(LOCALES.map((L) => [L, { t: T[L].ui.lostTitle, d: T[L].ui.lostText, c: T[L].ui.lostCta, dir: T[L].meta.dir, tag: T[L].meta.tag, home: (SITE ? SITE + '/' : '/') + ldir(L) }]));
+  const base = SITE ? new URL(SITE).pathname.replace(/\/+$/, '') : '';
+  const en404 = lost[DEF];
+  write('404.html', `<!doctype html><html lang="${en404.tag}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>404 | ${esc(config.name)}</title><meta name="robots" content="noindex"><meta name="theme-color" content="#0b1937"><style>
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#0b1937;color:#f8f9fa;font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Apple SD Gothic Neo","Malgun Gothic","Hiragino Sans","PingFang SC","Microsoft YaHei",sans-serif;text-align:center;padding:24px}
+main{display:grid;gap:14px;justify-items:center;max-width:32ch}
+.dots{width:min(220px,56vw);height:auto;fill:#fcc419}.dots .off{fill:#203f68}
+h1{margin:10px 0 0;font-size:1.6rem;line-height:1.2}p{margin:0;color:#ced4da}
+a{margin-top:10px;display:inline-block;padding:12px 22px;border-radius:999px;background:#fcc419;color:#0b1937;font-weight:700;text-decoration:none}
+a:focus-visible{outline:3px solid #f8f9fa;outline-offset:3px}
+</style></head><body><main>${dotText('404', { ghost: true })}<h1 id="t">${esc(en404.t)}</h1><p id="d">${esc(en404.d)}</p><a id="c" href="${en404.home}">${esc(en404.c)}</a></main>
+<script>(function(){var S=${JSON.stringify(lost).replace(/</g, '\\u003c')},B=${JSON.stringify(base)};
+var p=location.pathname;if(B&&p.indexOf(B)===0)p=p.slice(B.length);var seg=p.split('/')[1]||'',L=S[seg]&&seg!==${JSON.stringify(DEF)}?seg:'';
+if(!L){var ls=navigator.languages||[navigator.language||''];for(var i=0;i<ls.length&&!L;i++){var x=String(ls[i]).toLowerCase();
+if(x.indexOf('zh')===0)L=/tw|hk|mo|hant/.test(x)?'zh-hant':'zh-hans';else if(S[x.split('-')[0]])L=x.split('-')[0];}}
+var s=S[L]||S[${JSON.stringify(DEF)}],r=document.documentElement;r.lang=s.tag;r.dir=s.dir;
+document.getElementById('t').textContent=s.t;document.getElementById('d').textContent=s.d;var c=document.getElementById('c');c.textContent=s.c;c.href=s.home;})();</script>
+</body></html>`);
+}
 
 if (SITE) {
   const entries = urls.map(([path, alt, L]) => {

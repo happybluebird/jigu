@@ -8,8 +8,8 @@
   "site": {
     "title": "Jigu: quebra-cabeças lógicos diários para o planeta inteiro",
     "desc": "Oito quebra-cabeças lógicos em três tamanhos, novos todos os dias e idênticos para todos os jogadores do planeta. Sem palavras para traduzir, sem cadastro, grátis.",
-    "h1": "Um planeta. Um conjunto de quebra-cabeças por dia.",
-    "sub": "À meia-noite chegam 24 quebra-cabeças lógicos. O planeta inteiro recebe os mesmos, e nenhum deles precisa de uma única palavra.",
+    "h1": "Ilumine o mundo, um quebra-cabeça por vez.",
+    "sub": "Toda meia-noite abrem 24 quebra-cabeças que o mundo inteiro resolve junto.",
     "cta": "Jogar os de hoje",
     "today": "Quebra-cabeças de hoje",
     "mapNote": "A linha pontilhada é a meia-noite. A leste dela, os quebra-cabeças de amanhã já estão abertos.",
@@ -80,7 +80,10 @@
     "installIos": "Toque em Compartilhar e depois em “Adicionar à Tela de Início”.",
     "home": "Início",
     "print": "Imprimir",
-    "large": "Letra grande"
+    "large": "Letra grande",
+    "lostTitle": "Se perdeu?",
+    "lostText": "Não encontramos esta página.",
+    "lostCta": "Voltar ao Jigu"
   },
   "print": {
     "title": "Quebra-cabeças de lógica para imprimir, novos todos os dias",

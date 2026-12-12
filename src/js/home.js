@@ -132,7 +132,7 @@ const bits = LAND.hex.map((row) => [...row].map((x) => parseInt(x, 16).toString(
 // Open Color: cyan daylight, grey twilight and warm city lights.
 const DAY = '#66d9e8';
 const DUSK = '#868e96';
-const NIGHT = '#495057';
+const NIGHT = '#2c4a72';
 
 function draw(reveal = 1) {
   const W = cv.clientWidth;
@@ -194,7 +194,7 @@ function draw(reveal = 1) {
     x.arc(cx, cy, radius, 0, 2 * Math.PI);
     x.fillStyle = '#ffd43b';
     x.fill();
-    x.strokeStyle = '#212529';
+    x.strokeStyle = '#0b1937';
     x.lineWidth = 1;
     x.stroke();
     if (i === cities.length - 1) {

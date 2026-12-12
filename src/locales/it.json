@@ -8,8 +8,8 @@
   "site": {
     "title": "Jigu: rompicapi logici quotidiani per tutto il pianeta",
     "desc": "Otto rompicapi logici in tre formati, nuovi ogni giorno e identici per tutti i giocatori del pianeta. Nessuna parola da tradurre, nessun account, gratis.",
-    "h1": "Un pianeta. Una serie di rompicapi al giorno.",
-    "sub": "A mezzanotte arrivano 24 rompicapi logici. Tutto il pianeta riceve gli stessi, e nessuno richiede una sola parola.",
+    "h1": "Illumina il mondo, un rompicapo alla volta.",
+    "sub": "Ogni mezzanotte si aprono 24 rompicapi che tutto il mondo risolve insieme.",
     "cta": "Gioca i rompicapi di oggi",
     "today": "Rompicapi di oggi",
     "mapNote": "La linea tratteggiata è la mezzanotte. A est, i rompicapi di domani sono già aperti.",
@@ -80,7 +80,10 @@
     "installIos": "Tocca Condividi, poi «Aggiungi alla schermata Home».",
     "home": "Home",
     "print": "Stampa",
-    "large": "Caratteri grandi"
+    "large": "Caratteri grandi",
+    "lostTitle": "Ti sei perso?",
+    "lostText": "Non troviamo questa pagina.",
+    "lostCta": "Torna a Jigu"
   },
   "print": {
     "title": "Rompicapi logici da stampare, nuovi ogni giorno",

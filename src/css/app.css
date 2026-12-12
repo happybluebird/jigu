@@ -1,6 +1,7 @@
 /* Palette adapted from yeun/open-color (MIT, see static/open-color-LICENSE.txt). */
-/* Jigu. Day and night are the two themes: paper and charcoal by day,
-   graphite with sunlight by night. Layout: text starts at the reading edge,
+/* Jigu. Midnight navy is the brand colour (design decision v2.0, 2026-12-12).
+   Day: paper white with charcoal text. Night: navy with sunshine yellow. Open Color greys
+   stay for neutral interface parts. Layout: text starts at the reading edge,
    boards sit centred, and the home page carries one night panel with the dot map. */
 :root {
   --bg: #f8f9fa;
@@ -22,8 +23,8 @@
   --n6: #0c8791;
   --rgmix: 100%;
   /* The night panel keeps its colours in both themes. */
-  --night: #212529;
-  --night-2: #343a40;
+  --night: #0b1937;
+  --night-2: #203f68;
   --night-ink: #f8f9fa;
   --night-dim: #ced4da;
   --glow: #ffd43b;
@@ -38,19 +39,19 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #212529;
-    --surface: #343a40;
-    --raise: #495057;
+    --bg: #0b1937;
+    --surface: #132a4c;
+    --raise: #203f68;
     --ink: #f8f9fa;
     --ink-2: #ced4da;
-    --line: #495057;
+    --line: #2c4a72;
     --sun: #ffd43b;
-    --sun-soft: color-mix(in srgb, #fab005 25%, #212529);
+    --sun-soft: color-mix(in srgb, #fab005 25%, #0b1937);
     --sea: #66d9e8;
-    --sea-soft: color-mix(in srgb, #0b7285 45%, #212529);
-    --peer: color-mix(in srgb, #495057 55%, #343a40);
+    --sea-soft: color-mix(in srgb, #0b7285 45%, #0b1937);
+    --peer: color-mix(in srgb, #203f68 55%, #132a4c);
     --err: #ff8787;
-    --err-soft: color-mix(in srgb, #c92a2a 30%, #212529);
+    --err-soft: color-mix(in srgb, #c92a2a 30%, #0b1937);
     --ok: #63e6be;
     --n4: #b79bff;
     --n5: #ff9d6b;
@@ -60,19 +61,19 @@
   }
 }
 :root[data-theme="dark"] {
-  --bg: #212529;
-  --surface: #343a40;
-  --raise: #495057;
+  --bg: #0b1937;
+  --surface: #132a4c;
+  --raise: #203f68;
   --ink: #f8f9fa;
   --ink-2: #ced4da;
-  --line: #495057;
+  --line: #2c4a72;
   --sun: #ffd43b;
-  --sun-soft: color-mix(in srgb, #fab005 25%, #212529);
+  --sun-soft: color-mix(in srgb, #fab005 25%, #0b1937);
   --sea: #66d9e8;
-  --sea-soft: color-mix(in srgb, #0b7285 45%, #212529);
-  --peer: color-mix(in srgb, #495057 55%, #343a40);
+  --sea-soft: color-mix(in srgb, #0b7285 45%, #0b1937);
+  --peer: color-mix(in srgb, #203f68 55%, #132a4c);
   --err: #ff8787;
-  --err-soft: color-mix(in srgb, #c92a2a 30%, #212529);
+  --err-soft: color-mix(in srgb, #c92a2a 30%, #0b1937);
   --ok: #63e6be;
   --n4: #b79bff;
   --n5: #ff9d6b;
@@ -389,7 +390,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .tile[data-e="8"] b { background: #e2567a; color: #fff; }
 .tile[data-e="9"] b { background: #a94fc4; color: #fff; }
 .tile[data-e="10"] b { background: #5868dc; color: #fff; }
-.tile[data-e="11"] b, .tile[data-e="12"] b { background: #212529; color: #ffd43b; box-shadow: inset 0 0 0 0.6cqw #ffd43b; }
+.tile[data-e="11"] b, .tile[data-e="12"] b { background: #0b1937; color: #ffd43b; box-shadow: inset 0 0 0 0.6cqw #ffd43b; }
 
 /* path */
 .pathwrap { position: relative; }
@@ -405,7 +406,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* lights */
 .lights { gap: 4.5cqw; padding: 5cqw; background: var(--night); border-color: var(--night); border-radius: 14px; }
-.lights .cell { border-radius: 50%; background: var(--night-2); box-shadow: inset 0 0 0 2px #495057; transition: background 0.12s, box-shadow 0.12s; }
+.lights .cell { border-radius: 50%; background: var(--night-2); box-shadow: inset 0 0 0 2px #2c4a72; transition: background 0.12s, box-shadow 0.12s; }
 .lights .cell.on { background: var(--glow); box-shadow: 0 0 0 0.9cqw rgb(255 194 71 / 0.2), 0 0 5cqw rgb(255 194 71 / 0.5); }
 .lights .cell.hinted { animation: none; box-shadow: 0 0 0 1.2cqw var(--sea); }
 
@@ -456,9 +457,9 @@ dialog.win::backdrop { background: rgb(8 19 38 / 0.6); }
   --blur: blur(12px);
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --glass: rgb(52 58 64 / 0.93); }
+  :root:not([data-theme="light"]) { --glass: rgb(19 42 76 / 0.93); }
 }
-:root[data-theme="dark"] { --glass: rgb(52 58 64 / 0.93); }
+:root[data-theme="dark"] { --glass: rgb(19 42 76 / 0.93); }
 html { background: var(--bg); }
 body { background: transparent; min-height: 100vh; min-height: 100dvh; }
 
@@ -497,13 +498,13 @@ dialog.win::backdrop { background: rgb(8 19 38 / 0.42); -webkit-backdrop-filter:
 .wrap { padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right)); }
 
 /* City lights: one warm point per daily puzzle. */
-.hero-map { scroll-margin-top: 96px; border: 1px solid #495057; }
+.hero-map { scroll-margin-top: 96px; border: 1px solid #203f68; }
 .hero-map.complete { border-color: var(--glow); box-shadow: inset 0 0 32px #ffd43b26; }
 .city-strip, .city-reward {
   display: flex; align-items: center; gap: 10px; font-size: var(--fs-1);
   font-weight: 650; font-variant-numeric: tabular-nums; color: var(--night-ink);
 }
-.city-strip { padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid #495057; }
+.city-strip { padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid #203f68; }
 .city-strip::before, .city-reward::before {
   content: ""; flex: 0 0 9px; height: 9px; border-radius: 50%; border: 1px solid var(--glow);
 }
@@ -649,8 +650,16 @@ dialog.win { overflow: auto; max-height: 90dvh; }
 .hero-text .btn.primary { background: #fcc419; color: #212529; }
 .hero-text .btn.primary:hover { background: #ffd43b; }
 @media (max-width: 899px) {
-  .hero { max-width: 540px; margin-inline: auto; }
-  .hero-text { order: -1; }
+  .hero { max-width: 540px; margin-inline: auto; gap: 14px; padding-block: 4px 26px; }
+  .hero-text { order: -1; gap: 10px; }
+  .hero-text h1 { font-size: clamp(1.45rem, 6.3vw, 2.1rem); line-height: 1.2; }
+  .hero-text .lede { font-size: var(--fs-1); line-height: 1.4; }
+  .hero-map { padding: 12px 12px 10px; }
+  .city-strip { padding-bottom: 8px; margin-bottom: 10px; }
+  .readout { margin-top: 8px; padding-top: 8px; }
+  .readout .dayno { font-size: clamp(24px, 7vw, 36px); }
+  /* The midnight-line note moves out of the first screen; the about page explains the map. */
+  .hero-map .map-note { display: none; }
 }
 @media (min-width: 1000px) {
   .side:has(.game-sky:not([hidden])) { gap: 18px; }

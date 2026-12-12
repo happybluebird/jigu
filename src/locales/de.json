@@ -8,8 +8,8 @@
   "site": {
     "title": "Jigu: tägliche Logikrätsel für die ganze Erde",
     "desc": "Acht Logikrätsel in drei Größen, jeden Tag neu und für alle Spieler auf der Erde gleich. Keine Wörter zu übersetzen, kein Konto, kostenlos.",
-    "h1": "Ein Planet. Ein Satz Rätsel pro Tag.",
-    "sub": "Um Mitternacht kommen 24 Logikrätsel. Die ganze Erde bekommt dieselben, und keines braucht auch nur ein einziges Wort.",
+    "h1": "Erleuchte die Welt, Rätsel für Rätsel.",
+    "sub": "Jede Nacht um Mitternacht öffnen sich 24 Rätsel, die die ganze Welt gemeinsam löst.",
     "cta": "Heutige Rätsel spielen",
     "today": "Rätsel von heute",
     "mapNote": "Die gepunktete Linie ist Mitternacht. Östlich davon sind die Rätsel von morgen schon offen.",
@@ -80,7 +80,10 @@
     "installIos": "Tippe auf Teilen und dann auf „Zum Home-Bildschirm“.",
     "home": "Start",
     "print": "Drucken",
-    "large": "Großdruck"
+    "large": "Großdruck",
+    "lostTitle": "Verlaufen?",
+    "lostText": "Diese Seite gibt es nicht.",
+    "lostCta": "Zurück zu Jigu"
   },
   "print": {
     "title": "Logikrätsel zum Ausdrucken, jeden Tag neu",

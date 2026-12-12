@@ -8,8 +8,8 @@
   "site": {
     "title": "Jigu: câu đố logic hằng ngày cho mọi người trên Trái Đất",
     "desc": "Tám câu đố logic với ba kích cỡ, mới mỗi ngày và giống hệt nhau với mọi người chơi trên Trái Đất. Không có chữ cần dịch, không cần tài khoản, miễn phí.",
-    "h1": "Một hành tinh. Mỗi ngày một bộ câu đố.",
-    "sub": "Đúng nửa đêm, 24 câu đố logic xuất hiện. Mọi người trên Trái Đất nhận cùng một bộ, và không câu nào cần đến một chữ.",
+    "h1": "Thắp sáng thế giới, từng câu đố một.",
+    "sub": "Mỗi nửa đêm, 24 câu đố mở ra để cả thế giới cùng giải.",
     "cta": "Chơi câu đố hôm nay",
     "today": "Câu đố hôm nay",
     "mapNote": "Đường chấm là nửa đêm. Ở phía đông của nó, câu đố ngày mai đã mở.",
@@ -80,7 +80,10 @@
     "installIos": "Chạm nút Chia sẻ, rồi chọn “Thêm vào Màn hình chính”.",
     "home": "Trang chủ",
     "print": "In",
-    "large": "Chữ lớn"
+    "large": "Chữ lớn",
+    "lostTitle": "Bạn lạc đường rồi?",
+    "lostText": "Không tìm thấy trang này.",
+    "lostCta": "Về Jigu"
   },
   "print": {
     "title": "Câu đố logic để in, mới mỗi ngày",

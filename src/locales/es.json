@@ -8,8 +8,8 @@
   "site": {
     "title": "Jigu: rompecabezas lógicos diarios para todo el planeta",
     "desc": "Ocho rompecabezas lógicos en tres tamaños, nuevos cada día e idénticos para todos los jugadores del planeta. Sin palabras que traducir, sin cuenta, gratis.",
-    "h1": "Un planeta. Un juego de rompecabezas al día.",
-    "sub": "Cada medianoche llegan 24 rompecabezas lógicos. Todo el planeta recibe los mismos y ninguno necesita una sola palabra.",
+    "h1": "Ilumina el mundo, un rompecabezas a la vez.",
+    "sub": "Cada medianoche se abren 24 rompecabezas que todo el mundo resuelve a la vez.",
     "cta": "Jugar los de hoy",
     "today": "Rompecabezas de hoy",
     "mapNote": "La línea de puntos es la medianoche. Al este de ella ya están abiertos los rompecabezas de mañana.",
@@ -80,7 +80,10 @@
     "installIos": "Toca Compartir y luego «Añadir a pantalla de inicio».",
     "home": "Inicio",
     "print": "Imprimir",
-    "large": "Letra grande"
+    "large": "Letra grande",
+    "lostTitle": "¿Te has perdido?",
+    "lostText": "No encontramos esta página.",
+    "lostCta": "Volver a Jigu"
   },
   "print": {
     "title": "Rompecabezas de lógica para imprimir, nuevos cada día",

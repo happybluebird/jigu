@@ -8,8 +8,8 @@
   "site": {
     "title": "Jigu: teka-teki logika harian untuk seluruh penduduk Bumi",
     "desc": "Delapan teka-teki logika dalam tiga ukuran, baru setiap hari dan sama persis untuk semua pemain di Bumi. Tanpa kata yang perlu diterjemahkan, tanpa akun, gratis.",
-    "h1": "Satu planet. Satu set teka-teki sehari.",
-    "sub": "Tepat tengah malam, 24 teka-teki logika tiba. Semua orang di Bumi mendapat teka-teki yang sama, dan tidak satu pun membutuhkan kata.",
+    "h1": "Terangi dunia, satu teka-teki setiap kali.",
+    "sub": "Setiap tengah malam, 24 teka-teki terbuka untuk dipecahkan seluruh dunia bersama.",
     "cta": "Mainkan teka-teki hari ini",
     "today": "Teka-teki hari ini",
     "mapNote": "Garis putus-putus adalah tengah malam. Di sebelah timurnya, teka-teki besok sudah terbuka.",
@@ -80,7 +80,10 @@
     "installIos": "Ketuk Bagikan, lalu “Tambah ke Layar Utama”.",
     "home": "Beranda",
     "print": "Cetak",
-    "large": "Cetak besar"
+    "large": "Cetak besar",
+    "lostTitle": "Tersesat?",
+    "lostText": "Halaman ini tidak ditemukan.",
+    "lostCta": "Kembali ke Jigu"
   },
   "print": {
     "title": "Teka-teki logika siap cetak, baru setiap hari",
