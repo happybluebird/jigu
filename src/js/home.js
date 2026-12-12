@@ -6,6 +6,7 @@ import { ymd, addDays, dayLabel, untilMidnight } from './core/util.js';
 import * as P from './core/progress.js';
 import { dotText } from './core/dots.js';
 import { itinerary } from './core/cities.js';
+import { scene } from './core/skyline.js';
 import { LAND } from './data/land.js';
 
 const c = cfg();
@@ -74,6 +75,39 @@ $('#cityName').textContent = done ? cities.at(-1).name : t('next') + ' · ' + ro
 $('#cityCount').textContent = done + ' / ' + total;
 $('#map').classList.toggle('lit', done > 0);
 $('#map').classList.toggle('complete', done === total);
+
+// Browsing postcards never changes the daily order or awards a light.
+const album = $('.city-album');
+const preview = $('#previewLight');
+const nextStop = $('#nextStop');
+if (route[done]) nextStop.textContent = t('next') + ' · ' + route[done].name;
+let selected = 0;
+function showCity(i) {
+  selected = (i + total) % total;
+  const lit = selected < done;
+  preview.hidden = lit;
+  preview.setAttribute('aria-pressed', 'false');
+  nextStop.hidden = !route[done] || selected === done;
+  $('#postcard').replaceChildren(scene(route[selected], c.locale, lit));
+  album.classList.toggle('lit', lit);
+  $('#cityIndex').textContent = String(selected + 1).padStart(2, '0') + ' / ' + total;
+}
+preview.onclick = () => {
+  const on = preview.getAttribute('aria-pressed') !== 'true';
+  preview.setAttribute('aria-pressed', String(on));
+  $('#postcard').replaceChildren(scene(route[selected], c.locale, on, on));
+};
+function startAlbum() {
+  const id = new URLSearchParams(location.hash.slice(1)).get('city');
+  const index = route.findIndex(city => city.id === id);
+  const recent = location.hash === '#map' && done > 0;
+  showCity(index < 0 ? (recent ? done - 1 : Math.min(done, total - 1)) : index);
+}
+album.hidden = false;
+startAlbum();
+$('#cityPrev').onclick = () => showCity(selected - 1);
+$('#cityNext').onclick = () => showCity(selected + 1);
+window.addEventListener('hashchange', startAlbum);
 
 // ---- the dot map: daylight, the sun, and the midnight line ----
 const D2R = Math.PI / 180;

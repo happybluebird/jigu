@@ -8,6 +8,7 @@ import { makeRng, GEN } from './core/rng.js';
 import { store, ymd, isYmd, addDays, dayDiff, dayLabel, fmtTime, untilMidnight } from './core/util.js';
 import * as P from './core/progress.js';
 import { itinerary } from './core/cities.js';
+import { scene } from './core/skyline.js';
 import { dotText } from './core/dots.js';
 import { showStreak, track } from './site.js';
 
@@ -32,6 +33,31 @@ const statEl = $('#stat');
 const resultEl = $('#result');
 const dlg = $('#winDlg');
 const today = ymd();
+const route = itinerary(today, c.locale);
+const sky = h('div', { class: 'game-sky' });
+const wide = matchMedia('(min-width: 1000px)');
+function placeSky() {
+  if (wide.matches) $('.side').prepend(sky);
+  else $('#controls').after(sky);
+}
+placeSky();
+wide.addEventListener('change', placeSky);
+
+function completed() {
+  return Object.values(P.statusFor(today, c.games, LEVELS)).flat().filter(v => v === 2).length;
+}
+function updateSky() {
+  sky.hidden = !!practice || date !== today || ymd() !== today;
+  if (sky.hidden) return;
+  const done = completed();
+  const index = rec.done ? rec.cityIndex ?? Math.max(0,done-1) : done;
+  const city = route[index] || route[route.length-1];
+  sky.replaceChildren(scene(city,c.locale,rec.done));
+}
+window.addEventListener('pageshow', e => { if (e.persisted && rec) updateSky(); });
+window.addEventListener('storage', e => {
+  if (rec && e.key?.includes('p:' + today)) updateSky();
+});
 const firstDay = dayDiff(today, c.epoch) >= 0 ? c.epoch : today;
 
 let mod;
@@ -153,6 +179,7 @@ async function load() {
       if (mine.done) return;
       tick();
       running = false;
+      if (!practice && date === today) mine.cityIndex = Math.min(completed(), route.length - 1);
       mine.done = true;
       mine.sum = sum || {};
       persist();
@@ -169,6 +196,7 @@ async function load() {
 
 // ---------- chrome around the board ----------
 function syncUi() {
+  updateSky();
   timerEl.textContent = fmtTime(rec ? rec.ms : 0);
   for (const b of $$('#levels button')) {
     const lv = b.dataset.level;
@@ -202,10 +230,9 @@ function shareUrl() {
 }
 function dailyLights() {
   if (practice || date !== ymd() || !rec.done) return null;
-  const done = Object.values(P.statusFor(date, c.games, LEVELS)).flat().filter(v => v === 2).length;
+  const done = completed();
   if (!done) return null;
-  const route = itinerary(date, c.locale);
-  return { name: route[done - 1].name, done, total: route.length };
+  return { ...route[rec.cityIndex ?? done - 1], done, total: route.length };
 }
 
 function shareText() {
@@ -317,7 +344,8 @@ function showResult(fresh) {
   if (city) {
     const link = h('a', { class: 'city-reward', href: localUrl('') + '#map', title: t('lightCity') },
       h('bdi', {}, city.name), h('span', {}, t('solvedOf', city)), h('i', { html: icon('home') }));
-    body.insertBefore(link, $('.actions', body));
+    const reward = h('div', { class: 'lit-postcard' }, scene(city, c.locale, true, true), link);
+    body.insertBefore(reward, $('.actions', body));
   }
   const sup = (c.mon.support || [])[0];
   if (sup && !document.documentElement.classList.contains('embed')) {

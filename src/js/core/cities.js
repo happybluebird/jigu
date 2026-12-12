@@ -15,5 +15,5 @@ export function itinerary(date, locale) {
   const rng = makeRng('cities|' + date);
   const groups = regions.map(group => rng.shuffle([...group]));
   return groups[0].flatMap((_, i) => rng.shuffle(groups.map(group => group[i])))
-    .map(([name, ko, lat, lon]) => ({ name: locale === 'ko' ? ko : name, lat, lon }));
+    .map(([name, ko, lat, lon]) => ({ id: name, name: locale === 'ko' ? ko : name, lat, lon }));
 }

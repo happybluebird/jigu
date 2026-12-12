@@ -245,12 +245,21 @@ function home(L) {
 <div class="city-strip" hidden><span id="cityName" dir="auto"></span><bdi id="cityCount" dir="ltr"></bdi></div>
 <div class="map-stage" aria-hidden="true"><canvas></canvas><div class="map-line" id="mapLine" hidden><span class="dotnum old"></span><span class="dotnum new"></span></div></div>
 <div class="readout" aria-hidden="true"><span class="dotnum dayno" id="dayNo"></span><span class="count"><span>${esc(tr.ui.nextIn)}</span><span class="dotnum" id="countdown"></span></span></div>
+<p class="map-note">${esc(tr.site.mapNote)}</p>
 </div>
 <div class="hero-text">
 <h1>${esc(tr.site.h1)}</h1>
 <p class="lede">${esc(tr.site.sub)} ${esc(tr.ui.lightCity)}</p>
-<div class="hero-actions"><a class="btn primary" id="cta" href="#today">${esc(tr.site.cta)}</a><button class="btn" type="button" data-install hidden>${icon('install')}<span>${esc(tr.ui.install)}</span></button></div>
-<p class="map-note">${esc(tr.site.mapNote)}</p>
+<div class="city-album" hidden>
+<div id="postcard" aria-live="polite" aria-atomic="true"></div>
+<div class="city-nav" dir="ltr">
+<button id="cityPrev" type="button" class="iconbtn" aria-label="${esc(tr.ui.prevCity)}">${icon('left')}</button>
+<span id="cityIndex"></span>
+<button id="previewLight" type="button" aria-pressed="false">${icon('theme')} ${esc(tr.ui.previewLight)}</button>
+<button id="cityNext" type="button" class="iconbtn" aria-label="${esc(tr.ui.nextCity)}">${icon('right')}</button>
+</div></div>
+<div class="hero-actions"><a class="btn primary" id="cta" href="#today">${esc(tr.site.cta)}</a><span id="nextStop" hidden></span><button class="btn" type="button" data-install hidden>${icon('install')}<span>${esc(tr.ui.install)}</span></button></div>
+
 </div>
 </section>
 <section class="today" id="today">
