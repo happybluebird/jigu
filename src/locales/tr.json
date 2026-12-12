@@ -55,6 +55,7 @@
     "streak": "Art arda gün: {n}",
     "best": "En iyi",
     "nextIn": "Yeni bulmacalara kalan süre",
+    "lightCity": "Çözdüğün her bulmacayla haritada bir şehir aydınlanır.",
     "solvedOf": "{total} bulmacadan {done} tanesi çözüldü",
     "howTo": "Nasıl oynanır",
     "tipLabel": "İpucu",

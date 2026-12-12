@@ -7,6 +7,7 @@ import { icon } from './core/icons.js';
 import { makeRng, GEN } from './core/rng.js';
 import { store, ymd, isYmd, addDays, dayDiff, dayLabel, fmtTime, untilMidnight } from './core/util.js';
 import * as P from './core/progress.js';
+import { itinerary } from './core/cities.js';
 import { dotText } from './core/dots.js';
 import { showStreak, track } from './site.js';
 
@@ -199,6 +200,14 @@ function shareUrl() {
   const base = c.siteUrl ? `${c.siteUrl}/${c.ldir}${game}/` : location.origin + location.pathname;
   return base + (practice ? '?p=' + practice : date !== today ? '?d=' + date : '') + '#' + level;
 }
+function dailyLights() {
+  if (practice || date !== ymd() || !rec.done) return null;
+  const done = Object.values(P.statusFor(date, c.games, LEVELS)).flat().filter(v => v === 2).length;
+  if (!done) return null;
+  const route = itinerary(date, c.locale);
+  return { name: route[done - 1].name, done, total: route.length };
+}
+
 function shareText() {
   const i = LEVELS.indexOf(level);
   const pips = '●'.repeat(i + 1) + '○'.repeat(LEVELS.length - 1 - i);
@@ -207,6 +216,8 @@ function shareText() {
   if (rec.sum && rec.sum.share) line += `  ${rec.sum.share}`;
   if (rec.hints) line += `  💡${rec.hints}`;
   if (rec.fails) line += `  💥${rec.fails}`;
+  const city = dailyLights();
+  if (city) line += `\n🌍 ${city.name} · ${city.done}/${city.total}`;
   return `${head} ${mod.emoji} ${c.names[game]} ${pips}\n${rec.done ? line + '\n' : ''}${shareUrl()}`;
 }
 async function share(btn) {
@@ -301,6 +312,12 @@ function showResult(fresh) {
     const count = h('span', { class: 'dotnum', id: 'winCount' });
     body.append(h('p', { class: 'win-next' }, t('nextIn') + ' ', count));
     countdown(count);
+  }
+  const city = dailyLights();
+  if (city) {
+    const link = h('a', { class: 'city-reward', href: localUrl('') + '#map', title: t('lightCity') },
+      h('bdi', {}, city.name), h('span', {}, t('solvedOf', city)), h('i', { html: icon('home') }));
+    body.insertBefore(link, $('.actions', body));
   }
   const sup = (c.mon.support || [])[0];
   if (sup && !document.documentElement.classList.contains('embed')) {

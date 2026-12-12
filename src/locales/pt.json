@@ -55,6 +55,7 @@
     "streak": "Dias seguidos: {n}",
     "best": "Melhor",
     "nextIn": "Próximos quebra-cabeças em",
+    "lightCity": "Cada quebra-cabeça resolvido ilumina uma cidade no mapa.",
     "solvedOf": "{done} de {total} resolvidos",
     "howTo": "Como jogar",
     "tipLabel": "Dica",

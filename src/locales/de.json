@@ -55,6 +55,7 @@
     "streak": "Tage in Folge: {n}",
     "best": "Bestzeit",
     "nextIn": "Nächste Rätsel in",
+    "lightCity": "Mit jedem gelösten Rätsel leuchtet eine Stadt auf der Karte auf.",
     "solvedOf": "{done} von {total} gelöst",
     "howTo": "So wird gespielt",
     "tipLabel": "Tipp",

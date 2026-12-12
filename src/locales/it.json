@@ -55,6 +55,7 @@
     "streak": "Giorni di fila: {n}",
     "best": "Record",
     "nextIn": "Prossimi rompicapi tra",
+    "lightCity": "Ogni rompicapo risolto illumina una città sulla mappa.",
     "solvedOf": "{done} di {total} risolti",
     "howTo": "Come si gioca",
     "tipLabel": "Consiglio",

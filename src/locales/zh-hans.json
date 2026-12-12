@@ -55,6 +55,7 @@
     "streak": "连续 {n} 天",
     "best": "最佳",
     "nextIn": "距离下一套谜题",
+    "lightCity": "每解开一道谜题，地图上就会点亮一座城市。",
     "solvedOf": "已解开 {done}/{total}",
     "howTo": "玩法",
     "tipLabel": "技巧",

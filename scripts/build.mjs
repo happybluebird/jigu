@@ -180,12 +180,12 @@ function shell(p) {
 <meta property="og:title" content="${esc(p.title)}">
 <meta property="og:description" content="${esc(p.desc)}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#dce8f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#f8f9fa" media="(prefers-color-scheme: light)">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="${esc(config.name)}">
-<meta name="theme-color" content="#081326" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="${root}icons/icon.svg" type="image/svg+xml">
 <link rel="icon" href="${root}icons/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="${root}icons/apple-touch-icon.png">
@@ -241,13 +241,14 @@ function home(L) {
   const tr = T[L];
   const to = linker(L, '');
   const body = `<section class="hero">
-<div class="hero-map" id="map" aria-hidden="true">
-<div class="map-stage"><canvas></canvas><div class="map-line" id="mapLine" hidden><span class="dotnum old"></span><span class="dotnum new"></span></div></div>
-<div class="readout"><span class="dotnum dayno" id="dayNo"></span><span class="count"><span>${esc(tr.ui.nextIn)}</span><span class="dotnum" id="countdown"></span></span></div>
+<div class="hero-map" id="map">
+<div class="city-strip" hidden><span id="cityName" dir="auto"></span><bdi id="cityCount" dir="ltr"></bdi></div>
+<div class="map-stage" aria-hidden="true"><canvas></canvas><div class="map-line" id="mapLine" hidden><span class="dotnum old"></span><span class="dotnum new"></span></div></div>
+<div class="readout" aria-hidden="true"><span class="dotnum dayno" id="dayNo"></span><span class="count"><span>${esc(tr.ui.nextIn)}</span><span class="dotnum" id="countdown"></span></span></div>
 </div>
 <div class="hero-text">
 <h1>${esc(tr.site.h1)}</h1>
-<p class="lede">${esc(tr.site.sub)}</p>
+<p class="lede">${esc(tr.site.sub)} ${esc(tr.ui.lightCity)}</p>
 <div class="hero-actions"><a class="btn primary" id="cta" href="#today">${esc(tr.site.cta)}</a><button class="btn" type="button" data-install hidden>${icon('install')}<span>${esc(tr.ui.install)}</span></button></div>
 <p class="map-note">${esc(tr.site.mapNote)}</p>
 </div>
@@ -416,7 +417,7 @@ for (const L of LOCALES) {
   const up = L === DEF ? '' : '../';
   write(`${ldir(L)}manifest.webmanifest`, JSON.stringify({
     name: config.name, short_name: config.name, description: tr.site.desc, lang: tr.meta.tag, dir: tr.meta.dir,
-    id: './', start_url: './' + IDX, scope: L === DEF ? './' : '../', display: 'standalone', orientation: 'portrait', categories: ['games', 'puzzle'], background_color: '#081326', theme_color: '#081326',
+    id: './', start_url: './' + IDX, scope: L === DEF ? './' : '../', display: 'standalone', orientation: 'portrait', categories: ['games', 'puzzle'], background_color: '#212529', theme_color: '#212529',
     shortcuts: GAMES.slice(0, 4).map((g) => ({ name: tr.games[g].name, url: `./${g}/${IDX}`, icons: [{ src: `${up}icons/icon-192.png`, sizes: '192x192' }] })),
     icons: [
       { src: `${up}icons/icon-192.png`, sizes: '192x192', type: 'image/png' },
@@ -431,7 +432,7 @@ urls.push(['privacy/', false, DEF], ['sponsor/', false, DEF]);
 pages += 2;
 
 const homeUrl = SITE ? SITE + '/' : '/';
-write('404.html', `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found | ${esc(config.name)}</title><meta name="robots" content="noindex"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;font:17px/1.5 system-ui,sans-serif;background:#081326;color:#eaf0fa;text-align:center;padding:24px}a{display:inline-block;margin-top:16px;padding:12px 20px;border-radius:999px;background:#ffc247;color:#081326;font-weight:700;text-decoration:none}</style></head><body><div><p>${esc(en.ui.notFound)}</p><a href="${homeUrl}">${esc(en.ui.goHome)}</a></div></body></html>`);
+write('404.html', `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found | ${esc(config.name)}</title><meta name="robots" content="noindex"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;font:17px/1.5 system-ui,sans-serif;background:#212529;color:#eaf0fa;text-align:center;padding:24px}a{display:inline-block;margin-top:16px;padding:12px 20px;border-radius:999px;background:#ffc247;color:#212529;font-weight:700;text-decoration:none}</style></head><body><div><p>${esc(en.ui.notFound)}</p><a href="${homeUrl}">${esc(en.ui.goHome)}</a></div></body></html>`);
 
 if (SITE) {
   const entries = urls.map(([path, alt, L]) => {

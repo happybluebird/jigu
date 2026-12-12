@@ -55,6 +55,7 @@
     "streak": "連続 {n} 日",
     "best": "ベスト",
     "nextIn": "次のパズルまで",
+    "lightCity": "パズルを1問解くたびに、地図上の街に明かりがともります。",
     "solvedOf": "{total}問中 {done}問クリア",
     "howTo": "遊び方",
     "tipLabel": "コツ",

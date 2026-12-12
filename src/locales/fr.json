@@ -55,6 +55,7 @@
     "streak": "Jours d'affilée : {n}",
     "best": "Record",
     "nextIn": "Prochains casse-têtes dans",
+    "lightCity": "Chaque grille résolue éclaire une ville sur la carte.",
     "solvedOf": "{done} sur {total} résolus",
     "howTo": "Comment jouer",
     "tipLabel": "Astuce",

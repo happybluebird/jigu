@@ -55,6 +55,7 @@
     "streak": "Racha de días: {n}",
     "best": "Mejor",
     "nextIn": "Próximos rompecabezas en",
+    "lightCity": "Cada puzle resuelto ilumina una ciudad en el mapa.",
     "solvedOf": "{done} de {total} resueltos",
     "howTo": "Cómo se juega",
     "tipLabel": "Consejo",

@@ -55,6 +55,7 @@
     "streak": "Số ngày liên tiếp: {n}",
     "best": "Tốt nhất",
     "nextIn": "Câu đố tiếp theo sau",
+    "lightCity": "Mỗi câu đố bạn giải sẽ thắp sáng một thành phố trên bản đồ.",
     "solvedOf": "Đã giải {done} trên {total}",
     "howTo": "Cách chơi",
     "tipLabel": "Mẹo",

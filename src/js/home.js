@@ -5,6 +5,7 @@ import { $, $$, cfg, t, localUrl } from './core/dom.js';
 import { ymd, addDays, dayLabel, untilMidnight } from './core/util.js';
 import * as P from './core/progress.js';
 import { dotText } from './core/dots.js';
+import { itinerary } from './core/cities.js';
 import { LAND } from './data/land.js';
 
 const c = cfg();
@@ -25,6 +26,7 @@ const status = P.statusFor(today, c.games, c.levels);
 const total = c.games.length * c.levels.length;
 let done = 0;
 let firstOpen = null;
+let resume = null;
 for (const a of $$('.gcard[data-game]')) {
   const g = a.dataset.game;
   const pips = $$('.pips i', a);
@@ -32,9 +34,14 @@ for (const a of $$('.gcard[data-game]')) {
     if (pips[i]) pips[i].className = v === 2 ? 'done' : v === 1 ? 'wip' : '';
     if (v === 2) done++;
   });
-  const open = status[g].findIndex((v) => v !== 2);
+  const active = status[g].indexOf(1);
+  const open = active >= 0 ? active : status[g].indexOf(0);
+  const solved = status[g].filter(v => v === 2).length;
+  a.setAttribute('aria-label', c.names[g] + ' · ' + t('solvedOf', { done: solved, total: c.levels.length }));
+  if (open < 0) a.classList.add('complete');
   if (open >= 0) {
     a.href = localUrl(g + '/') + '#' + c.levels[open];
+    if (active >= 0 && !resume) resume = a.href;
     if (!firstOpen) firstOpen = a.href;
   }
 }
@@ -48,7 +55,25 @@ for (const g of c.games) {
   }
 }
 const cta = $('#cta');
-if (cta && firstOpen) cta.href = firstOpen;
+if (cta && firstOpen) cta.href = resume || firstOpen;
+if (cta && !firstOpen) {
+  $('.hero-text h1').textContent = t('allDone');
+  $('.hero-text .lede').textContent = t('solvedOf', { done, total });
+  cta.textContent = $('#today h2').textContent;
+}
+
+// Restore today's lights when returning via the browser back/forward cache.
+window.addEventListener('pageshow', e => {
+  if (e.persisted && (today !== ymd() || JSON.stringify(status) !== JSON.stringify(P.statusFor(today, c.games, c.levels)))) location.reload();
+});
+
+const route = itinerary(today, c.locale);
+const cities = route.slice(0, done);
+$('.city-strip').hidden = false;
+$('#cityName').textContent = done ? cities.at(-1).name : t('next') + ' · ' + route[0].name;
+$('#cityCount').textContent = done + ' / ' + total;
+$('#map').classList.toggle('lit', done > 0);
+$('#map').classList.toggle('complete', done === total);
 
 // ---- the dot map: daylight, the sun, and the midnight line ----
 const D2R = Math.PI / 180;
@@ -70,9 +95,10 @@ function sunPos(ms) {
 const cv = $('#map canvas');
 const lineEl = $('#mapLine');
 const bits = LAND.hex.map((row) => [...row].map((x) => parseInt(x, 16).toString(2).padStart(4, '0')).join(''));
-const DAY = '#ffc247';
-const DUSK = '#b9813a';
-const NIGHT = '#3a5486';
+// Open Color: cyan daylight, grey twilight and warm city lights.
+const DAY = '#66d9e8';
+const DUSK = '#868e96';
+const NIGHT = '#495057';
 
 function draw(reveal = 1) {
   const W = cv.clientWidth;
@@ -110,14 +136,40 @@ function draw(reveal = 1) {
   // The sun, drawn where it is overhead.
   const sx = ((sun.lon + 180) / 360) * W;
   const sy = ((LAND.lat0 - sun.lat) / LAND.step) * cell;
-  x.fillStyle = 'rgba(255,194,71,.22)';
+  x.fillStyle = 'rgba(255,255,255,.18)';
   x.beginPath();
   x.arc(sx, sy, cell * 2.1, 0, 6.2832);
   x.fill();
-  x.fillStyle = '#fff3d1';
+  x.fillStyle = '#ffffff';
   x.beginPath();
   x.arc(sx, sy, cell * 0.9, 0, 6.2832);
   x.fill();
+  // Project city coordinates onto the same equirectangular grid as the sun.
+  cities.forEach(({ lon, lat }, i) => {
+    const cx = ((lon + 180) / 360) * W;
+    const cy = ((LAND.lat0 - lat) / LAND.step) * cell;
+    if (cx > W * reveal) return;
+    const radius = Math.max(2.4, cell * 0.65);
+    const halo = radius * (3 + done / total);
+    const light = x.createRadialGradient(cx, cy, 0, cx, cy, halo);
+    light.addColorStop(0, '#ffd43bcc');
+    light.addColorStop(1, '#ffd43b00');
+    x.fillStyle = light;
+    x.fillRect(cx - halo, cy - halo, halo * 2, halo * 2);
+    x.beginPath();
+    x.arc(cx, cy, radius, 0, 2 * Math.PI);
+    x.fillStyle = '#ffd43b';
+    x.fill();
+    x.strokeStyle = '#212529';
+    x.lineWidth = 1;
+    x.stroke();
+    if (i === cities.length - 1) {
+      x.beginPath();
+      x.arc(cx, cy, radius * 2, 0, 2 * Math.PI);
+      x.strokeStyle = '#fff3bf';
+      x.stroke();
+    }
+  });
   // The midnight line (mean solar time). East of it the calendar has already turned.
   let lm = -15 * ((now % 864e5) / 36e5);
   if (lm < -180) lm += 360;

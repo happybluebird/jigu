@@ -55,6 +55,7 @@
     "streak": "{n}-day streak",
     "best": "Best",
     "nextIn": "Next puzzles in",
+    "lightCity": "Solve a puzzle to light up a city on the map.",
     "solvedOf": "{done} of {total} solved",
     "howTo": "How to play",
     "tipLabel": "Tip",
